@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -6,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>King Ventura Pizzaria Delivery — A realeza da pizza</title>
   <style>
-    /* =========================================================================
-       1. VARIÁVEIS DE TEMA E PALETA REAL
-       ========================================================================= */
     :root {
       --bg: #0f1115;
       --surface: #171a21;
@@ -19,7 +15,6 @@
       --gold-soft: rgba(212, 175, 55, 0.14);
       --border: rgba(255, 255, 255, 0.09);
       --success: #2e7d32;
-      --danger: #ef5350;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
@@ -33,15 +28,10 @@
       --gold-soft: rgba(184, 139, 20, 0.12);
       --border: rgba(22, 24, 29, 0.11);
       --success: #256d29;
-      --danger: #c62828;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -51,20 +41,11 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Faixa Tricolor Italiana */
-    .italy-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      height: 5px;
-      width: 100%;
-    }
+    .italy-bar { display: grid; grid-template-columns: repeat(3, 1fr); height: 5px; width: 100%; }
     .italy-bar span:nth-child(1) { background: #008c45; }
     .italy-bar span:nth-child(2) { background: #f4f5f0; }
     .italy-bar span:nth-child(3) { background: #cd212a; }
 
-    /* =========================================================================
-       2. CABEÇALHO
-       ========================================================================= */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -85,24 +66,8 @@
       gap: 12px;
     }
 
-    .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.3px;
-    }
-
-    .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
 
     button {
       font-family: inherit;
@@ -117,42 +82,12 @@
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    button:hover {
-      border-color: var(--gold);
-    }
+    button:hover { border-color: var(--gold); }
+    button:active { transform: scale(0.98); }
 
-    button:active {
-      transform: scale(0.98);
-    }
+    .btn-primary { background: var(--gold); color: #111318; border-color: var(--gold); font-weight: 700; }
+    .btn-whatsapp { background: #1ea952; color: #ffffff; border-color: #1ea952; width: 100%; padding: 12px 16px; font-size: 0.98rem; font-weight: 700; }
 
-    .btn-primary {
-      background: var(--gold);
-      color: #111318;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.05);
-    }
-
-    .btn-whatsapp {
-      background: #1ea952;
-      color: #ffffff;
-      border-color: #1ea952;
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .btn-whatsapp:hover {
-      filter: brightness(1.05);
-    }
-
-    /* =========================================================================
-       3. LAYOUT PRINCIPAL
-       ========================================================================= */
     main {
       max-width: 1120px;
       margin: 22px auto 48px;
@@ -163,11 +98,7 @@
       align-items: start;
     }
 
-    @media (max-width: 900px) {
-      main {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--surface);
@@ -189,50 +120,13 @@
       color: var(--gold);
     }
 
-    /* =========================================================================
-       4. TAMANHOS E SABORES
-       ========================================================================= */
-    .size-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .size-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .size-btn { text-align: left; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--border); }
+    .size-btn.active { background: var(--gold-soft); border-color: var(--gold); }
+    .size-btn strong { display: block; font-size: 1rem; }
+    .size-btn span { font-size: 0.82rem; color: var(--muted); }
 
-    @media (max-width: 520px) {
-      .size-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .size-btn {
-      text-align: left;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-    }
-
-    .size-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-    }
-
-    .size-btn strong {
-      display: block;
-      font-size: 1rem;
-    }
-
-    .size-btn span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .flavor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
+    .flavor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .flavor-item {
       border: 1.5px solid var(--border);
       background: var(--surface-2);
@@ -243,104 +137,24 @@
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .flavor-item.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .flavor-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .flavor-name { font-weight: 700; font-size: 0.96rem; }
+    .flavor-price { font-weight: 800; font-size: 0.9rem; color: var(--gold); white-space: nowrap; }
+    .flavor-desc { font-size: 0.82rem; color: var(--muted); }
+    .flavor-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--gold); }
 
-    .flavor-item.selected {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
+    .addons-panel { display: none; margin-top: 12px; }
+    .addons-panel.open { display: block; }
+    .addons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .addon-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .addon-info strong { display: block; font-size: 0.9rem; }
+    .addon-info span { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
 
-    .flavor-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .flavor-name {
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .flavor-price {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .flavor-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .flavor-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--gold);
-    }
-
-    /* =========================================================================
-       5. ADICIONAIS E MONTAGEM
-       ========================================================================= */
-    .addons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-    }
-
-    .addons-panel {
-      display: none;
-      margin-top: 12px;
-    }
-
-    .addons-panel.open {
-      display: block;
-    }
-
-    .addon-row {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .addon-info strong {
-      display: block;
-      font-size: 0.9rem;
-    }
-
-    .addon-info span {
-      font-size: 0.8rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-box button {
-      padding: 4px 10px;
-      font-size: 0.9rem;
-      border-radius: 8px;
-    }
-
-    .qty-box span {
-      min-width: 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-box button { padding: 4px 10px; font-size: 0.9rem; border-radius: 8px; }
+    .qty-box span { min-width: 18px; text-align: center; font-weight: 700; font-size: 0.9rem; }
 
     .builder-footer {
       margin-top: 14px;
@@ -352,31 +166,11 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .builder-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .selected-summary strong { color: var(--gold); font-size: 1.05rem; }
 
-    .selected-summary {
-      font-size: 0.9rem;
-    }
-
-    .selected-summary strong {
-      color: var(--gold);
-      font-size: 1.05rem;
-    }
-
-    /* =========================================================================
-       6. FORMULÁRIO, ENTREGA E CARRINHO
-       ========================================================================= */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--muted);
-    }
-
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -388,132 +182,28 @@
       font-size: 0.92rem;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
+    .delivery-status { margin-top: 8px; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); display: none; }
+    .delivery-status.free { display: block; color: #4caf50; border-color: rgba(76, 175, 80, 0.35); }
+    html[data-theme="light"] .delivery-status.free { color: var(--success); }
+    .delivery-status.paid { display: block; color: var(--gold); border-color: var(--gold); }
 
-    .delivery-status {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: none;
-    }
+    .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .cart-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 0.88rem; }
+    .cart-item-title { font-weight: 700; }
+    .cart-item-sub { color: var(--muted); font-size: 0.8rem; }
+    .remove-btn { padding: 4px 8px; font-size: 0.78rem; background: transparent; color: #ef5350; border-color: rgba(239, 83, 80, 0.35); }
 
-    .delivery-status.free {
-      display: block;
-      color: #4caf50;
-      border-color: rgba(76, 175, 80, 0.35);
-    }
+    .totals { border-top: 1px solid var(--border); padding-top: 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+    .totals-row { display: flex; justify-content: space-between; }
+    .totals-row.grand { font-size: 1.08rem; font-weight: 800; color: var(--gold); padding-top: 6px; border-top: 1px dashed var(--border); }
 
-    html[data-theme="light"] .delivery-status.free {
-      color: var(--success);
-    }
-
-    .delivery-status.paid {
-      display: block;
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-
-    .cart-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .cart-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-
-    .cart-item-title {
-      font-weight: 700;
-    }
-
-    .cart-item-sub {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .remove-btn {
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      background: transparent;
-      color: var(--danger);
-      border-color: rgba(239, 83, 80, 0.35);
-    }
-
-    .totals {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.92rem;
-    }
-
-    .totals-row {
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .totals-row.grand {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--gold);
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .order-badge {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .empty-msg {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 16px 8px;
-    }
-
-    .feedback-msg {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--gold);
-      min-height: 20px;
-    }
+    .order-badge { display: inline-block; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; margin-bottom: 10px; }
+    .empty-msg { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 16px 8px; }
   </style>
 </head>
 <body>
-  <!-- Faixa tricolor italiana no topo -->
-  <div class="italy-bar" aria-hidden="true">
-    <span></span><span></span><span></span>
-  </div>
+  <div class="italy-bar" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <!-- Cabeçalho -->
   <header>
     <div class="header-inner">
       <div class="brand">
@@ -526,14 +216,10 @@
     </div>
   </header>
 
-  <!-- Conteúdo principal -->
   <main>
     <section>
-      <!-- Passo 1: Tamanho -->
       <div class="card">
-        <div class="card-title">
-          <span>1. Escolha o Tamanho</span>
-        </div>
+        <div class="card-title"><span>1. Escolha o Tamanho</span></div>
         <div class="size-grid">
           <button type="button" class="size-btn active" data-size="brotinho">
             <strong>Brotinho (25 cm)</strong>
@@ -546,7 +232,6 @@
         </div>
       </div>
 
-      <!-- Passo 2: Sabores -->
       <div class="card">
         <div class="card-title">
           <span>2. Escolha os Sabores</span>
@@ -555,37 +240,26 @@
         <div class="flavor-grid" id="flavorGrid"></div>
       </div>
 
-      <!-- Passo 3: Adicionais -->
       <div class="card">
-        <div class="card-title">
-          <span>3. Adicionais da Pizza</span>
-          <button type="button" id="toggleAddonsBtn">Adicionar</button>
-        </div>
+        <div class="card-title"><span>3. Finalizar Pizza</span></div>
         <div id="addonsPanel" class="addons-panel">
           <div class="addons-grid" id="addonsGrid"></div>
         </div>
-
         <div class="builder-footer">
-          <div class="selected-summary">
-            <div>Valor da pizza: <strong id="builderTotal">R$ 0,00</strong></div>
+          <div class="selected-summary">Valor da pizza: <strong id="builderTotal">R$ 0,00</strong></div>
+          <div class="builder-actions">
+            <button type="button" id="toggleAddonsBtn">Adicionar</button>
+            <button type="button" class="btn-primary" id="addPizzaBtn">Adicionar ao Pedido</button>
           </div>
-          <button type="button" class="btn-primary" id="addPizzaBtn">Adicionar ao Pedido</button>
         </div>
-        <div id="builderFeedback" class="feedback-msg"></div>
       </div>
     </section>
 
-    <!-- Coluna lateral: Carrinho, Entrega e Finalização -->
     <aside>
       <div class="card">
-        <div class="card-title">
-          <span>Seu Pedido</span>
-        </div>
+        <div class="card-title"><span>Seu Pedido</span></div>
         <div id="orderNumberDisplay" class="order-badge">Pedido #0001</div>
-
-        <div id="cartContainer" class="cart-list">
-          <div class="empty-msg">Nenhuma pizza adicionada ainda.</div>
-        </div>
+        <div id="cartContainer" class="cart-list"><div class="empty-msg">Nenhuma pizza adicionada ainda.</div></div>
 
         <div class="form-group">
           <label for="customerName">Seu nome</label>
@@ -594,7 +268,7 @@
 
         <div class="form-group">
           <label for="neighborhoodInput">Bairro (Campo Grande/MS)</label>
-          <input type="text" id="neighborhoodInput" list="neighborhoodList" placeholder="Digite ou escolha seu bairro..." autocomplete="off" />
+          <input type="text" id="neighborhoodInput" list="neighborhoodList" placeholder="Digite seu bairro..." autocomplete="off" />
           <datalist id="neighborhoodList"></datalist>
           <div id="deliveryStatus" class="delivery-status"></div>
         </div>
@@ -624,565 +298,222 @@
         </div>
 
         <div class="totals">
-          <div class="totals-row">
-            <span>Subtotal das pizzas</span>
-            <span id="subtotalText">R$ 0,00</span>
-          </div>
-          <div class="totals-row">
-            <span>Taxa de entrega</span>
-            <span id="deliveryText">R$ 0,00</span>
-          </div>
-          <div class="totals-row grand">
-            <span>Total</span>
-            <span id="grandTotalText">R$ 0,00</span>
-          </div>
+          <div class="totals-row"><span>Subtotal das pizzas</span><span id="subtotalText">R$ 0,00</span></div>
+          <div class="totals-row"><span>Taxa de entrega</span><span id="deliveryText">R$ 0,00</span></div>
+          <div class="totals-row grand"><span>Total</span><span id="grandTotalText">R$ 0,00</span></div>
         </div>
 
         <button type="button" class="btn-whatsapp" id="sendWhatsappBtn">Enviar Pedido no WhatsApp</button>
-        <div id="checkoutFeedback" class="feedback-msg"></div>
       </div>
     </aside>
   </main>
 
   <script>
-    (function () {
-      "use strict";
+    const WHATSAPP_NUMBER = "67991476156";
 
-      const WHATSAPP_NUMBER = "5567991476156";
-      const CRUST_PREFIX = "massa com borda recheada com catupiry";
-      const CREME_PREFIX = `${CRUST_PREFIX}, molho, muçarela`;
-      const CREME_SUFFIX = "creme de leite, azeitonas e orégano";
+    const MENU_DATA = {
+      brotinho: [
+        { name: "Muçarela", category: "Clássico", price: 15, ingredients: "massa com borda recheada com catupiry, molho, muçarela, azeitonas e orégano" },
+        { name: "Calabresa", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, cebola, azeitonas e orégano" },
+        { name: "Catupiry", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, catupiry, azeitonas e orégano" },
+        { name: "Calabresa com Catupiry", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, catupiry, azeitonas e orégano" },
+        { name: "Frango com Catupiry", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano" },
+        { name: "Presunto", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, cebola, azeitonas e orégano" },
+        { name: "Presunto com Catupiry", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, catupiry, azeitonas e orégano" },
+        { name: "Brasileira", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano" },
+        { name: "Frango com Milho e Tomate", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, frango desfiado, milho verde, tomate, azeitonas e orégano" },
+        { name: "Baiana", category: "Especial", price: 23, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, bacon, molho de pimenta, cebola, azeitonas e orégano" },
+        { name: "Bacon", category: "Especial", price: 23, ingredients: "massa com borda recheada com catupiry, molho, muçarela, bacon, cebola, azeitonas e orégano" },
+        { name: "Cremosa", category: "Especial", price: 23, ingredients: "massa com borda recheada com catupiry, molho, muçarela, catupiry, creme de leite, azeitonas e orégano" },
+        { name: "Lombo ao Creme", category: "Especial", price: 23, ingredients: "massa com borda recheada com catupiry, molho, muçarela, lombinho, creme de leite, azeitonas e orégano" },
+        { name: "Presunto ao Creme", category: "Especial", price: 23, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, creme de leite, azeitonas e orégano" }
+      ],
+      grande: [
+        { name: "Muçarela", category: "Tradicional", price: 35, ingredients: "massa com borda recheada com catupiry, molho, muçarela, azeitonas e orégano" },
+        { name: "Calabresa", category: "Tradicional", price: 35, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, cebola, azeitonas e orégano" },
+        { name: "Catupiry", category: "Tradicional", price: 35, ingredients: "massa com borda recheada com catupiry, molho, muçarela, catupiry, azeitonas e orégano" },
+        { name: "Presunto", category: "Tradicional", price: 35, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, azeitonas e orégano" },
+        { name: "Presunto com Catupiry", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, catupiry, azeitonas e orégano" },
+        { name: "Calabresa com Catupiry", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, catupiry, azeitonas e orégano" },
+        { name: "Frango com Catupiry", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano" },
+        { name: "Brasileira", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano" },
+        { name: "Cremosa", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, creme de leite, catupiry, azeitonas e orégano" },
+        { name: "Lombo ao Creme", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, lombinho, creme de leite, azeitonas e orégano" },
+        { name: "Presunto ao Creme", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, creme de leite, azeitonas e orégano" },
+        { name: "Frango com Milho e Tomate", category: "Especial", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, frango desfiado, milho verde, tomate e orégano" }
+      ]
+    };
 
-      // Cardápio completo da Brotinho (25 cm) e Grande (35 cm)
-      const MENU_DATA = {
-        brotinho: [
-          { name: "Muçarela", category: "Clássico", price: 15, ingredients: `${CRUST_PREFIX}, molho, muçarela, azeitonas e orégano` },
-          { name: "Calabresa", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, cebola, azeitonas e orégano` },
-          { name: "Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, catupiry, azeitonas e orégano` },
-          { name: "Calabresa com Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, catupiry, azeitonas e orégano` },
-          { name: "Frango com Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano` },
-          { name: "Presunto", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, cebola, azeitonas e orégano` },
-          { name: "Presunto com Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, catupiry, azeitonas e orégano` },
-          { name: "Brasileira", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano` },
-          { name: "Frango com Milho e Tomate", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, milho verde, tomate, azeitonas e orégano` },
-          { name: "Baiana", category: "Especial", price: 23, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, bacon, molho de pimenta, cebola, azeitonas e orégano` },
-          { name: "Bacon", category: "Especial", price: 23, ingredients: `${CRUST_PREFIX}, molho, muçarela, bacon, cebola, azeitonas e orégano` },
-          { name: "Cremosa", category: "Especial", price: 23, ingredients: `${CRUST_PREFIX}, molho, muçarela, catupiry, creme de leite, azeitonas e orégano` },
-          { name: "Lombo ao Creme", category: "Especial", price: 23, ingredients: `${CREME_PREFIX}, lombinho, ${CREME_SUFFIX}` },
-          { name: "Presunto ao Creme", category: "Especial", price: 23, ingredients: `${CREME_PREFIX}, presunto, ${CREME_SUFFIX}` }
-        ],
-        grande: [
-          { name: "Muçarela", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, azeitonas e orégano` },
-          { name: "Calabresa", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, cebola, azeitonas e orégano` },
-          { name: "Catupiry", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, catupiry, azeitonas e orégano` },
-          { name: "Presunto", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, azeitonas e orégano` },
-          { name: "Presunto com Catupiry", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, catupiry, azeitonas e orégano` },
-          { name: "Calabresa com Catupiry", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, catupiry, azeitonas e orégano` },
-          { name: "Frango com Catupiry", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano` },
-          { name: "Brasileira", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano` },
-          { name: "Cremosa", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, creme de leite, catupiry, azeitonas e orégano` },
-          { name: "Lombo ao Creme", category: "Especial", price: 40, ingredients: `${CREME_PREFIX}, lombinho, ${CREME_SUFFIX}` },
-          { name: "Presunto ao Creme", category: "Especial", price: 40, ingredients: `${CREME_PREFIX}, presunto, ${CREME_SUFFIX}` },
-          { name: "Frango com Milho e Tomate", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, milho verde, tomate, azeitonas e orégano` }
-        ]
-      };
+    const ADDONS_DATA = [
+      { id: "mucarela", name: "Muçarela", price: 7 },
+      { id: "bacon", name: "Bacon", price: 7 },
+      { id: "milho", name: "Milho", price: 5 },
+      { id: "ervilha", name: "Ervilha", price: 5 },
+      { id: "catupiry", name: "Catupiry", price: 5 },
+      { id: "cebola", name: "Cebola", price: 5 },
+      { id: "calabresa", name: "Calabresa", price: 5 },
+      { id: "azeitonas", name: "Azeitonas", price: 5 },
+      { id: "frango", name: "Frango desfiado", price: 5 },
+      { id: "presunto", name: "Presunto", price: 5 }
+    ];
 
-      const ADDONS_DATA = [
-        { id: "mucarela", name: "Muçarela", price: 7 },
-        { id: "bacon", name: "Bacon", price: 7 },
-        { id: "milho", name: "Milho", price: 5 },
-        { id: "ervilha", name: "Ervilha", price: 5 },
-        { id: "catupiry", name: "Catupiry", price: 5 },
-        { id: "cebola", name: "Cebola", price: 5 },
-        { id: "calabresa", name: "Calabresa", price: 5 },
-        { id: "azeitonas", name: "Azeitonas", price: 5 },
-        { id: "frango", name: "Frango desfiado", price: 5 },
-        { id: "presunto", name: "Presunto", price: 5 }
-      ];
+    const NEIGHBORHOOD_KM = {
+      "jardim taruma": 0.5, "taruma": 0.5,
+      "vila jacy": 2.1, "jardim batistao": 2.4, "jardim carioca": 2.9,
+      "coophavila ii": 3.0, "coophavila 2": 3.0, "coophavila": 3.0,
+      "jardim aero rancho": 3.6, "aero rancho": 3.6,
+      "vila piratininga": 4.5, "piratininga": 4.5,
+      "parque do sol": 4.8, "jardim santa emilia": 5.0, "santa emilia": 5.0,
+      "vila nova campo grande": 5.5, "vila nova": 5.5,
+      "jardim dos estados": 6.2, "centro": 6.8, "tiradentes": 7.5,
+      "moreninha": 8.4, "vila moreninha": 8.4, "nova lima": 9.6
+    };
 
-      // Distâncias em km a partir do Jardim Tarumã (Campo Grande/MS) até 10 km
-      const NEIGHBORHOOD_KM = {
-        "jardim tarumã": 0.5,
-        "jardim taruma": 0.5,
-        "tarumã": 0.5,
-        "taruma": 0.5,
-        "vila piratininga": 2.0,
-        "jardim batistão": 2.2,
-        "jardim batistao": 2.2,
-        "vila jacy": 2.5,
-        "jardim carioca": 2.8,
-        "coophavila ii": 3.0,
-        "coophavila 2": 3.0,
-        "coophavila": 3.0,
-        "jardim aero rancho": 3.5,
-        "aero rancho": 3.5,
-        "parque do sol": 4.2,
-        "jardim santa emília": 4.5,
-        "jardim santa emilia": 4.5,
-        "vila nova campo grande": 5.0,
-        "jardim dos estados": 5.8,
-        "centro": 6.5,
-        "tiradentes": 7.2,
-        "moreninha": 8.0,
-        "vila moreninha": 8.0,
-        "nova lima": 9.5
-      };
+    let currentSize = "brotinho";
+    let selectedFlavors = [];
+    let addonQuantities = {};
+    let cart = [];
 
-      let currentSize = "brotinho";
-      let selectedFlavors = [];
-      let addonQuantities = {};
-      let addonsExpanded = false;
-      let cart = [];
+    function normalizeText(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    }
 
-      function normalizeText(str) {
-        return (str || "")
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .trim();
-      }
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
 
-      function formatBRL(value) {
-        return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-      }
+    function getNextOrderNumber() {
+      const saved = parseInt(localStorage.getItem("kv_order_seq") || "0", 10);
+      return String(saved + 1).padStart(4, "0");
+    }
 
-      function setFeedback(elementId, message) {
-        const el = document.getElementById(elementId);
-        if (el) el.textContent = message;
-      }
+    function updateOrderBadge() {
+      document.getElementById("orderNumberDisplay").textContent = `Pedido #${getNextOrderNumber()}`;
+    }
 
-      function safeGetStorage(key, fallback) {
-        try {
-          const val = window.localStorage.getItem(key);
-          return val !== null ? val : fallback;
-        } catch (e) {
-          return fallback;
-        }
-      }
+    function initTheme() {
+      applyTheme(localStorage.getItem("kv_theme") || "dark");
+    }
 
-      function safeSetStorage(key, value) {
-        try {
-          window.localStorage.setItem(key, value);
-        } catch (e) {
-          // Ignora bloqueio de armazenamento em ambientes restritos
-        }
-      }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("kv_theme", theme);
+      document.getElementById("themeToggle").textContent = theme === "dark" ? "Tema Claro" : "Tema Escuro";
+    }
 
-      function getNextOrderNumber() {
-        const saved = parseInt(safeGetStorage("kv_order_seq", "0"), 10);
-        const next = (Number.isNaN(saved) ? 0 : saved) + 1;
-        return String(next).padStart(4, "0");
-      }
-
-      function updateOrderBadge() {
-        document.getElementById("orderNumberDisplay").textContent = `Pedido #${getNextOrderNumber()}`;
-      }
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        safeSetStorage("kv_theme", theme);
-        document.getElementById("themeToggle").textContent = theme === "dark" ? "Tema Claro" : "Tema Escuro";
-      }
-
-      function initTheme() {
-        applyTheme(safeGetStorage("kv_theme", "dark"));
-      }
-
-      function renderFlavors() {
-        const grid = document.getElementById("flavorGrid");
-        const list = MENU_DATA[currentSize] || [];
-        grid.innerHTML = "";
-
-        list.forEach((item) => {
-          const isSelected = selectedFlavors.some((f) => f.name === item.name);
-          const div = document.createElement("div");
-          div.className = `flavor-item${isSelected ? " selected" : ""}`;
-          div.setAttribute("role", "button");
-          div.setAttribute("tabindex", "0");
-          div.innerHTML = `
-            <div>
-              <div class="flavor-tag">${item.category}</div>
-              <div class="flavor-top">
-                <div class="flavor-name">${item.name}</div>
-                <div class="flavor-price">${formatBRL(item.price)}</div>
-              </div>
+    function renderFlavors() {
+      const grid = document.getElementById("flavorGrid");
+      grid.innerHTML = "";
+      MENU_DATA[currentSize].forEach((item) => {
+        const isSelected = selectedFlavors.some((f) => f.name === item.name);
+        const div = document.createElement("div");
+        div.className = `flavor-item${isSelected ? " selected" : ""}`;
+        div.innerHTML = `
+          <div>
+            <div class="flavor-tag">${item.category}</div>
+            <div class="flavor-top">
+              <div class="flavor-name">${item.name}</div>
+              <div class="flavor-price">${formatBRL(item.price)}</div>
             </div>
-            <div class="flavor-desc">${item.ingredients}</div>
-          `;
-          const handleSelect = () => toggleFlavor(item);
-          div.addEventListener("click", handleSelect);
-          div.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              handleSelect();
-            }
-          });
-          grid.appendChild(div);
-        });
+          </div>
+          <div class="flavor-desc">${item.ingredients}</div>
+        `;
+        div.addEventListener("click", () => toggleFlavor(item));
+        grid.appendChild(div);
+      });
+      updateFlavorCounter();
+      updateBuilderTotal();
+    }
 
-        updateFlavorCounter();
-        updateBuilderTotal();
+    function toggleFlavor(item) {
+      const idx = selectedFlavors.findIndex((f) => f.name === item.name);
+      if (idx >= 0) {
+        selectedFlavors.splice(idx, 1);
+      } else if (currentSize === "brotinho") {
+        selectedFlavors = [item];
+      } else {
+        if (selectedFlavors.length >= 2) selectedFlavors.shift();
+        selectedFlavors.push(item);
       }
+      renderFlavors();
+    }
 
-      function toggleFlavor(item) {
-        setFeedback("builderFeedback", "");
-        const idx = selectedFlavors.findIndex((f) => f.name === item.name);
-        if (idx >= 0) {
-          selectedFlavors.splice(idx, 1);
-        } else if (currentSize === "brotinho") {
-          selectedFlavors = [item];
-        } else {
-          if (selectedFlavors.length >= 2) {
-            selectedFlavors.shift();
-          }
-          selectedFlavors.push(item);
-        }
-        renderFlavors();
-      }
+    function updateFlavorCounter() {
+      const max = currentSize === "brotinho" ? 1 : 2;
+      document.getElementById("flavorCounter").textContent = `${selectedFlavors.length} / ${max} selecionado${max > 1 ? "s" : ""}`;
+    }
 
-      function updateFlavorCounter() {
-        const max = currentSize === "brotinho" ? 1 : 2;
-        document.getElementById("flavorCounter").textContent =
-          `${selectedFlavors.length} / ${max} selecionado${max > 1 ? "s" : ""}`;
-      }
-
-      function renderAddons() {
-        const grid = document.getElementById("addonsGrid");
-        grid.innerHTML = "";
-        ADDONS_DATA.forEach((addon) => {
-          const qty = addonQuantities[addon.id] || 0;
-          const row = document.createElement("div");
-          row.className = "addon-row";
-          row.innerHTML = `
-            <div class="addon-info">
-              <strong>${addon.name}</strong>
-              <span>+ ${formatBRL(addon.price)}</span>
-            </div>
-            <div class="qty-box">
-              <button type="button" data-addon-dec="${addon.id}">-</button>
-              <span>${qty}</span>
-              <button type="button" data-addon-inc="${addon.id}">+</button>
-            </div>
-          `;
-          grid.appendChild(row);
-        });
-
-        grid.querySelectorAll("[data-addon-inc]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-addon-inc");
-            addonQuantities[id] = (addonQuantities[id] || 0) + 1;
-            renderAddons();
-            updateBuilderTotal();
-          });
-        });
-
-        grid.querySelectorAll("[data-addon-dec]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-addon-dec");
-            addonQuantities[id] = Math.max(0, (addonQuantities[id] || 0) - 1);
-            renderAddons();
-            updateBuilderTotal();
-          });
-        });
-      }
-
-      function calculatePizzaPrice() {
-        if (selectedFlavors.length === 0) return 0;
-        const basePrice = Math.max(...selectedFlavors.map((f) => f.price));
-        const addonsPrice = ADDONS_DATA.reduce(
-          (sum, addon) => sum + (addonQuantities[addon.id] || 0) * addon.price,
-          0
-        );
-        return basePrice + addonsPrice;
-      }
-
-      function updateBuilderTotal() {
-        document.getElementById("builderTotal").textContent = formatBRL(calculatePizzaPrice());
-      }
-
-      function setAddonsExpanded(expanded) {
-        addonsExpanded = Boolean(expanded);
-        const panel = document.getElementById("addonsPanel");
-        const btn = document.getElementById("toggleAddonsBtn");
-        if (panel) {
-          panel.classList.toggle("open", addonsExpanded);
-        }
-        if (btn) {
-          btn.textContent = addonsExpanded ? "Ocultar adicionais" : "Adicionar";
-        }
-      }
-
-      function addCurrentPizzaToCart() {
-        if (selectedFlavors.length === 0) {
-          setFeedback("builderFeedback", "Selecione pelo menos 1 sabor para adicionar.");
-          return;
-        }
-        setFeedback("builderFeedback", "");
-
-        const sizeLabel = currentSize === "brotinho" ? "Brotinho (25 cm)" : "Grande (35 cm)";
-        const flavorNames = selectedFlavors.map((f) => f.name).join(" / ");
-        const chosenAddons = ADDONS_DATA
-          .filter((a) => (addonQuantities[a.id] || 0) > 0)
-          .map((a) => ({
-            name: a.name,
-            qty: addonQuantities[a.id],
-            price: a.price
-          }));
-
-        cart.push({
-          id: Date.now() + Math.random(),
-          sizeLabel,
-          flavorNames,
-          addons: chosenAddons,
-          price: calculatePizzaPrice()
-        });
-
-        selectedFlavors = [];
-        addonQuantities = {};
-        setAddonsExpanded(false);
-        renderFlavors();
-        renderAddons();
-        renderCart();
-      }
-
-      function getDeliveryFeeByNeighborhood(rawNeighborhood) {
-        const clean = normalizeText(rawNeighborhood);
-        if (!clean) return { valid: false, fee: 0, km: null, message: "", type: "" };
-
-        let matchedKm = null;
-        for (const [key, km] of Object.entries(NEIGHBORHOOD_KM)) {
-          if (clean === key || clean.includes(key)) {
-            matchedKm = km;
-            break;
-          }
-        }
-
-        if (matchedKm === null) {
-          const kmMatch = clean.match(/(\d+(?:[.,]\d+)?)\s*km/);
-          if (kmMatch) {
-            matchedKm = parseFloat(kmMatch[1].replace(",", "."));
-          }
-        }
-
-        if (matchedKm === null) {
-          return { valid: false, fee: 0, km: null, message: "", type: "" };
-        }
-
-        if (matchedKm > 10) {
-          return {
-            valid: true,
-            fee: 0,
-            km: matchedKm,
-            message: "Entrega disponível até 10 km a partir do Jardim Tarumã.",
-            type: "paid"
-          };
-        }
-
-        if (matchedKm <= 3) {
-          return {
-            valid: true,
-            fee: 0,
-            km: matchedKm,
-            message: `Você ganhou entrega grátis para ${rawNeighborhood.trim()}!`,
-            type: "free"
-          };
-        }
-
-        let fee = 5;
-        if (matchedKm > 4) {
-          fee = 5 + Math.ceil(matchedKm - 4);
-        }
-
-        return {
-          valid: true,
-          fee,
-          km: matchedKm,
-          message: `Taxa de entrega para ${rawNeighborhood.trim()}: ${formatBRL(fee)}`,
-          type: "paid"
-        };
-      }
-
-      function renderCart() {
-        const container = document.getElementById("cartContainer");
-        if (cart.length === 0) {
-          container.innerHTML = `<div class="empty-msg">Nenhuma pizza adicionada ainda.</div>`;
-        } else {
-          container.innerHTML = "";
-          cart.forEach((item) => {
-            const addonsText = item.addons.length
-              ? "Adicionais: " + item.addons.map((a) => `${a.qty}x ${a.name}`).join(", ")
-              : "Sem adicionais";
-            const div = document.createElement("div");
-            div.className = "cart-item";
-            div.innerHTML = `
-              <div>
-                <div class="cart-item-title">${item.sizeLabel} — ${item.flavorNames}</div>
-                <div class="cart-item-sub">${addonsText}</div>
-                <div class="cart-item-title" style="color: var(--gold); margin-top: 4px;">${formatBRL(item.price)}</div>
-              </div>
-              <button type="button" class="remove-btn" data-remove="${item.id}">Remover</button>
-            `;
-            container.appendChild(div);
-          });
-
-          container.querySelectorAll("[data-remove]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const id = Number(btn.getAttribute("data-remove"));
-              cart = cart.filter((c) => c.id !== id);
-              renderCart();
-            });
-          });
-        }
-        updateTotals();
-      }
-
-      function updateTotals() {
-        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-        const neighborhoodVal = document.getElementById("neighborhoodInput").value;
-        const deliveryInfo = getDeliveryFeeByNeighborhood(neighborhoodVal);
-        const statusEl = document.getElementById("deliveryStatus");
-
-        if (deliveryInfo.valid) {
-          statusEl.textContent = deliveryInfo.message;
-          statusEl.className = `delivery-status ${deliveryInfo.type}`;
-        } else {
-          statusEl.textContent = "";
-          statusEl.className = "delivery-status";
-        }
-
-        const fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
-        document.getElementById("subtotalText").textContent = formatBRL(subtotal);
-        document.getElementById("deliveryText").textContent =
-          fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee);
-        document.getElementById("grandTotalText").textContent = formatBRL(subtotal + fee);
-      }
-
-      function populateNeighborhoodDatalist() {
-        const uniqueNames = [
-          "Jardim Tarumã",
-          "Vila Piratininga",
-          "Jardim Batistão",
-          "Vila Jacy",
-          "Jardim Carioca",
-          "Coophavila II",
-          "Jardim Aero Rancho",
-          "Parque do Sol",
-          "Jardim Santa Emília",
-          "Vila Nova Campo Grande",
-          "Jardim dos Estados",
-          "Centro",
-          "Tiradentes",
-          "Moreninha",
-          "Nova Lima"
-        ];
-        document.getElementById("neighborhoodList").innerHTML =
-          uniqueNames.map((n) => `<option value="${n}"></option>`).join("");
-      }
-
-      function sendOrderToWhatsapp() {
-        if (cart.length === 0) {
-          setFeedback("checkoutFeedback", "Adicione pelo menos 1 pizza antes de enviar.");
-          return;
-        }
-        setFeedback("checkoutFeedback", "");
-
-        const orderNum = getNextOrderNumber();
-        const timeStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        const name = document.getElementById("customerName").value.trim() || "Cliente";
-        const neighborhood = document.getElementById("neighborhoodInput").value.trim() || "Não informado";
-        const address = document.getElementById("addressInput").value.trim() || "Não informado";
-        const payment = document.getElementById("paymentSelect").value;
-        const changeVal = document.getElementById("changeInput").value.trim();
-        const notes = document.getElementById("notesInput").value.trim();
-
-        const deliveryInfo = getDeliveryFeeByNeighborhood(neighborhood);
-        const kmLabel = deliveryInfo.km !== null ? `${deliveryInfo.km.toFixed(1)} km` : "A conferir";
-        const fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
-        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-        const total = subtotal + fee;
-
-        const itemsLines = cart
-          .map((item, idx) => {
-            const addonsStr = item.addons.length
-              ? `\n   Adicionais: ${item.addons.map((a) => `${a.qty}x ${a.name}`).join(", ")}`
-              : "";
-            return `${idx + 1}. *${item.sizeLabel}* — ${item.flavorNames} (${formatBRL(item.price)})${addonsStr}`;
-          })
-          .join("\n");
-
-        const lines = [
-          "*KING VENTURA PIZZARIA DELIVERY*",
-          `Pedido *#${orderNum}* | Horário: *${timeStr}*`,
-          `Rota/Distância: *${kmLabel}*`,
-          "-----------------------------",
-          `*Cliente:* ${name}`,
-          `*Bairro:* ${neighborhood}`,
-          `*Endereço:* ${address}`,
-          "-----------------------------",
-          itemsLines,
-          "-----------------------------",
-          `Subtotal: ${formatBRL(subtotal)}`,
-          `Entrega: ${fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee)}`,
-          `*Total: ${formatBRL(total)}*`,
-          `Pagamento: ${payment}${payment === "Dinheiro" && changeVal ? ` (Troco para ${changeVal})` : ""}`
-        ];
-
-        if (notes) lines.push(`Obs.: ${notes}`);
-
-        safeSetStorage("kv_order_seq", String(parseInt(orderNum, 10)));
-        updateOrderBadge();
-
-        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        const checkoutFeedback = document.getElementById("checkoutFeedback");
-        if (checkoutFeedback) {
-          checkoutFeedback.innerHTML = `Pedido #${orderNum} preparado para o WhatsApp da pizzaria. <a href="${url}" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: underline;">Abrir WhatsApp</a>`;
-        }
-      }
-
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "dark";
-        applyTheme(current === "dark" ? "light" : "dark");
+    function renderAddons() {
+      const grid = document.getElementById("addonsGrid");
+      grid.innerHTML = "";
+      ADDONS_DATA.forEach((addon) => {
+        const qty = addonQuantities[addon.id] || 0;
+        const row = document.createElement("div");
+        row.className = "addon-row";
+        row.innerHTML = `
+          <div class="addon-info">
+            <strong>${addon.name}</strong>
+            <span>+ ${formatBRL(addon.price)}</span>
+          </div>
+          <div class="qty-box">
+            <button type="button" data-addon-dec="${addon.id}">-</button>
+            <span>${qty}</span>
+            <button type="button" data-addon-inc="${addon.id}">+</button>
+          </div>
+        `;
+        grid.appendChild(row);
       });
 
-      document.getElementById("toggleAddonsBtn").addEventListener("click", () => {
-        setAddonsExpanded(!addonsExpanded);
-      });
-
-      document.querySelectorAll(".size-btn").forEach((btn) => {
+      grid.querySelectorAll("[data-addon-inc]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentSize = btn.getAttribute("data-size");
-          selectedFlavors = [];
-          setFeedback("builderFeedback", "");
-          renderFlavors();
+          const id = btn.getAttribute("data-addon-inc");
+          addonQuantities[id] = (addonQuantities[id] || 0) + 1;
+          renderAddons();
+          updateBuilderTotal();
         });
       });
 
-      document.getElementById("addPizzaBtn").addEventListener("click", addCurrentPizzaToCart);
-      document.getElementById("neighborhoodInput").addEventListener("input", updateTotals);
-      document.getElementById("paymentSelect").addEventListener("change", (e) => {
-        document.getElementById("changeGroup").style.display = e.target.value === "Dinheiro" ? "block" : "none";
+      grid.querySelectorAll("[data-addon-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-addon-dec");
+          addonQuantities[id] = Math.max(0, (addonQuantities[id] || 0) - 1);
+          renderAddons();
+          updateBuilderTotal();
+        });
       });
-      document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
+    }
 
-      initTheme();
-      populateNeighborhoodDatalist();
-      setAddonsExpanded(false);
+    function calculatePizzaPrice() {
+      if (selectedFlavors.length === 0) return 0;
+      const basePrice = Math.max(...selectedFlavors.map((f) => f.price));
+      const addonsPrice = ADDONS_DATA.reduce((sum, addon) => sum + (addonQuantities[addon.id] || 0) * addon.price, 0);
+      return basePrice + addonsPrice;
+    }
+
+    function updateBuilderTotal() {
+      document.getElementById("builderTotal").textContent = formatBRL(calculatePizzaPrice());
+    }
+
+    function addCurrentPizzaToCart() {
+      if (selectedFlavors.length === 0) return;
+      const sizeLabel = currentSize === "brotinho" ? "Brotinho (25 cm)" : "Grande (35 cm)";
+      const flavorNames = selectedFlavors.map((f) => f.name).join(" / ");
+      const chosenAddons = ADDONS_DATA
+        .filter((a) => (addonQuantities[a.id] || 0) > 0)
+        .map((a) => ({ name: a.name, qty: addonQuantities[a.id], price: a.price }));
+
+      cart.push({
+        id: Date.now() + Math.random(),
+        sizeLabel,
+        flavorNames,
+        addons: chosenAddons,
+        price: calculatePizzaPrice()
+      });
+
+      selectedFlavors = [];
+      addonQuantities = {};
+      document.getElementById("addonsPanel").classList.remove("open");
       renderFlavors();
       renderAddons();
       renderCart();
-      updateOrderBadge();
-    })();
-  </script>
-</body>
-</html>
-```
+    }
