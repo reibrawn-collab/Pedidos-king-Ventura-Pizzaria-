@@ -1,273 +1,192 @@
 ```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>King Ventura Pizzaria Delivery | A realeza da pizza</title>
+  <title>King Ventura Pizzaria Delivery — A realeza da pizza</title>
   <style>
     /* =========================================================================
-       1. VARIÁVEIS DE TEMA (CLARO / ESCURO) E PALETA REAL
+       1. VARIÁVEIS DE TEMA E PALETA REAL
        ========================================================================= */
     :root {
-      --bg-page: #f5f5f4;
-      --bg-card: #ffffff;
-      --bg-subtle: #fafaf9;
-      --bg-input: #ffffff;
-      --text-main: #1c1917;
-      --text-muted: #57534e;
-      --border-color: #e7e5e4;
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --text: #f3f4f6;
+      --muted: #a1a8b8;
       --gold: #d4af37;
-      --gold-dark: #9a7408;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --red: #cd212a;
-      --red-dark: #a3161e;
-      --green: #008c45;
-      --green-soft: rgba(0, 140, 69, 0.12);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-      --radius: 16px;
+      --border: rgba(255, 255, 255, 0.09);
+      --success: #2e7d32;
+      --danger: #ef5350;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    body.dark-theme {
-      --bg-page: #0d0f12;
-      --bg-card: #16191f;
-      --bg-subtle: #1e222a;
-      --bg-input: #111418;
-      --text-main: #f5f5f4;
-      --text-muted: #a8a29e;
-      --border-color: #2b303b;
-      --gold: #e5c158;
-      --gold-dark: #e5c158;
-      --gold-soft: rgba(229, 193, 88, 0.15);
-      --red: #e0353e;
-      --red-dark: #b91c24;
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.15);
-      --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    html[data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #eef1f5;
+      --text: #16181d;
+      --muted: #555d6e;
+      --gold: #b88b14;
+      --gold-soft: rgba(184, 139, 20, 0.12);
+      --border: rgba(22, 24, 29, 0.11);
+      --success: #256d29;
+      --danger: #c62828;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.45;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      padding-bottom: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Faixa Tricolor Italiana (Verde, Branco, Vermelho) */
-    .italy-stripe {
-      height: 6px;
+    /* Faixa Tricolor Italiana */
+    .italy-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 5px;
       width: 100%;
-      background: linear-gradient(
-        90deg,
-        #008c45 0%,
-        #008c45 33.33%,
-        #ffffff 33.33%,
-        #ffffff 66.66%,
-        #cd212a 66.66%,
-        #cd212a 100%
-      );
-      position: sticky;
-      top: 0;
-      z-index: 120;
     }
+    .italy-bar span:nth-child(1) { background: #008c45; }
+    .italy-bar span:nth-child(2) { background: #f4f5f0; }
+    .italy-bar span:nth-child(3) { background: #cd212a; }
 
     /* =========================================================================
-       2. CABEÇALHO SIMPLES E DIRETO
+       2. CABEÇALHO
        ========================================================================= */
-    .header {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
-      top: 6px;
-      z-index: 100;
+      top: 0;
+      z-index: 20;
       box-shadow: var(--shadow);
     }
 
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .crown-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f5d774, #b5890c);
-      color: #1c1917;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      font-weight: 900;
-      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.35);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
+    .brand h1 {
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      color: var(--gold);
+      letter-spacing: 0.3px;
     }
 
-    .brand-sub {
-      font-size: 0.82rem;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--gold-dark);
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .btn-outline {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-color);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    button {
+      font-family: inherit;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-outline:hover {
+    button:hover {
       border-color: var(--gold);
     }
 
-    .btn-cart-top {
-      background: var(--red);
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-whatsapp {
+      background: #1ea952;
       color: #ffffff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background-color 0.2s ease;
+      border-color: #1ea952;
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
     }
 
-    .btn-cart-top:hover {
-      background: var(--red-dark);
-    }
-
-    .badge-count {
-      background: #ffffff;
-      color: var(--red);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 0.76rem;
-      font-weight: 800;
+    .btn-whatsapp:hover {
+      filter: brightness(1.05);
     }
 
     /* =========================================================================
-       3. ESTRUTURA PRINCIPAL EM COLUNAS
+       3. LAYOUT PRINCIPAL
        ========================================================================= */
-    .container {
+    main {
       max-width: 1120px;
-      margin: 20px auto 0;
-      padding: 0 16px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 20px;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
       align-items: start;
     }
 
     @media (max-width: 900px) {
-      .container {
+      main {
         grid-template-columns: 1fr;
       }
     }
 
     .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 18px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
 
-    .step-header {
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .step-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      color: var(--gold-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-    }
-
-    .step-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .tag-gold {
-      background: linear-gradient(135deg, #f3d266, #d4af37);
-      color: #1c1917;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      gap: 8px;
+      color: var(--gold);
     }
 
     /* =========================================================================
@@ -275,1762 +194,993 @@
        ========================================================================= */
     .size-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 520px) {
       .size-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .select-box {
-      border: 2px solid var(--border-color);
-      background: var(--bg-subtle);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
+    .size-btn {
       text-align: left;
-      transition: all 0.18s ease;
-      width: 100%;
-      color: var(--text-main);
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
     }
 
-    .select-box:hover {
-      border-color: var(--gold);
-    }
-
-    .select-box.active {
-      border-color: var(--gold);
+    .size-btn.active {
       background: var(--gold-soft);
-      box-shadow: 0 0 0 1px var(--gold);
-    }
-
-    .select-box-title {
-      font-weight: 800;
-      font-size: 0.98rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .select-box-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .select-box-price {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .tab-btn:hover {
       border-color: var(--gold);
     }
 
-    .tab-btn.active {
-      background: var(--red);
-      color: #ffffff;
-      border-color: var(--red);
+    .size-btn strong {
+      display: block;
+      font-size: 1rem;
     }
 
-    .flavor-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 450px;
-      overflow-y: auto;
-      padding-right: 4px;
+    .size-btn span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
     }
 
     .flavor-item {
-      border: 1.5px solid var(--border-color);
-      background: var(--bg-subtle);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      gap: 8px;
       cursor: pointer;
-      transition: all 0.16s ease;
-      width: 100%;
-      text-align: left;
-      color: var(--text-main);
-    }
-
-    .flavor-item:hover {
-      border-color: var(--gold);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .flavor-item.selected {
       border-color: var(--gold);
       background: var(--gold-soft);
-      box-shadow: 0 0 0 1px var(--gold);
     }
 
-    .flavor-info {
-      flex: 1;
-    }
-
-    .flavor-name-row {
+    .flavor-top {
       display: flex;
-      align-items: center;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .flavor-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .flavor-cat-badge {
-      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--gold);
-      color: var(--gold-dark);
-    }
-
-    .flavor-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .flavor-action {
-      text-align: right;
-      flex-shrink: 0;
+      font-size: 0.96rem;
     }
 
     .flavor-price {
       font-weight: 800;
-      font-size: 0.94rem;
-      color: var(--gold-dark);
-      display: block;
-      margin-bottom: 5px;
+      font-size: 0.9rem;
+      color: var(--gold);
+      white-space: nowrap;
     }
 
-    .flavor-btn-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
+    .flavor-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .flavor-tag {
+      font-size: 0.72rem;
       font-weight: 700;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-    }
-
-    .flavor-item.selected .flavor-btn-pill {
-      background: linear-gradient(135deg, #f3d266, #d4af37);
-      color: #1c1917;
-      border-color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--gold);
     }
 
     /* =========================================================================
-       5. ADICIONAIS (COM VALORES EM DESTAQUE NO SEGUNDO BLOCO)
+       5. ADICIONAIS E MONTAGEM
        ========================================================================= */
-    .addon-price-banner {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--gold-dark);
-    }
-
     .addons-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 560px) {
-      .addons-grid {
-        grid-template-columns: 1fr;
-      }
+    .addons-panel {
+      display: none;
+      margin-top: 12px;
     }
 
-    .addon-card {
-      border: 1.5px solid var(--border-color);
-      background: var(--bg-subtle);
-      border-radius: 12px;
+    .addons-panel.open {
+      display: block;
+    }
+
+    .addon-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      gap: 8px;
     }
 
-    .addon-card.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
+    .addon-info strong {
+      display: block;
+      font-size: 0.9rem;
     }
 
-    .addon-name {
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .addon-price {
+    .addon-info span {
       font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--gold-dark);
-      margin-top: 2px;
+      color: var(--gold);
+      font-weight: 600;
     }
 
-    .addon-stepper {
+    .qty-box {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      padding: 2px 6px;
-      flex-shrink: 0;
     }
 
-    .addon-qty {
+    .qty-box button {
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+    }
+
+    .qty-box span {
       min-width: 18px;
       text-align: center;
-      font-size: 0.85rem;
-      font-weight: 800;
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
-    /* =========================================================================
-       6. BARRA DE MONTAGEM E BOTÃO ADICIONAR
-       ========================================================================= */
     .builder-footer {
-      background: linear-gradient(135deg, #171719, #26221b);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 16px 18px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      border: 1.5px solid var(--gold);
-      box-shadow: var(--shadow);
+      gap: 12px;
     }
 
-    .builder-summary-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #f5d774;
-      font-weight: 800;
+    .selected-summary {
+      font-size: 0.9rem;
     }
 
-    .builder-summary-main {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .builder-summary-sub {
-      font-size: 0.78rem;
-      color: #d6d3d1;
-      margin-top: 2px;
-    }
-
-    .builder-cta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .builder-price {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: #f5d774;
-    }
-
-    .btn-add-pizza {
-      background: var(--green);
-      color: #ffffff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .btn-add-pizza:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
+    .selected-summary strong {
+      color: var(--gold);
+      font-size: 1.05rem;
     }
 
     /* =========================================================================
-       7. COLUNA DIREITA: ENTREGA, CARRINHO E ENVIO WHATSAPP
+       6. FORMULÁRIO, ENTREGA E CARRINHO
        ========================================================================= */
-    .sticky-col {
-      position: sticky;
-      top: 84px;
-    }
-
-    @media (max-width: 900px) {
-      .sticky-col {
-        position: static;
-      }
-    }
-
     .form-group {
       margin-bottom: 12px;
     }
 
-    .form-label {
+    label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       margin-bottom: 5px;
-      color: var(--text-main);
+      color: var(--muted);
     }
 
-    .form-control {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border-color);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      outline: none;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
     }
 
-    .form-control:focus {
+    input:focus, select:focus, textarea:focus {
+      outline: none;
       border-color: var(--gold);
     }
 
-    .autocomplete-wrap {
-      position: relative;
-    }
-
-    .suggestions-list {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      background: var(--bg-card);
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      max-height: 220px;
-      overflow-y: auto;
-      z-index: 60;
-      box-shadow: var(--shadow);
-    }
-
-    .suggestion-item {
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-color);
-      color: var(--text-main);
-    }
-
-    .suggestion-item:last-child {
-      border-bottom: none;
-    }
-
-    .suggestion-item:hover {
-      background: var(--gold-soft);
-    }
-
-    .delivery-alert {
-      padding: 11px 13px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .delivery-status {
       margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: none;
     }
 
-    .delivery-alert.free {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid rgba(0, 140, 69, 0.35);
+    .delivery-status.free {
+      display: block;
+      color: #4caf50;
+      border-color: rgba(76, 175, 80, 0.35);
     }
 
-    .delivery-alert.paid {
-      background: var(--gold-soft);
-      color: var(--gold-dark);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+    html[data-theme="light"] .delivery-status.free {
+      color: var(--success);
     }
 
-    .delivery-alert.out {
-      background: rgba(205, 33, 42, 0.12);
-      color: var(--red);
-      border: 1px solid rgba(205, 33, 42, 0.35);
+    .delivery-status.paid {
+      display: block;
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
-    .cart-empty {
-      text-align: center;
-      padding: 20px 12px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .cart-item {
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+      font-size: 0.88rem;
     }
 
     .cart-item-title {
-      font-weight: 800;
-      font-size: 0.88rem;
+      font-weight: 700;
     }
 
     .cart-item-sub {
+      color: var(--muted);
       font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    .cart-item-extra {
-      font-size: 0.76rem;
-      color: var(--gold-dark);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .cart-item-price {
-      font-weight: 800;
-      font-size: 0.88rem;
-      margin-top: 4px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      padding: 3px 6px;
-    }
-
-    .qty-btn {
-      width: 24px;
-      height: 24px;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-
-    .qty-btn:hover {
-      background: var(--bg-subtle);
-    }
-
-    .totals-box {
-      border-top: 1px solid var(--border-color);
-      padding-top: 12px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-    }
-
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      color: var(--text-muted);
-    }
-
-    .total-grand {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text-main);
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-color);
-      margin-top: 6px;
-    }
-
-    .btn-whatsapp {
-      width: 100%;
-      background: #25d366;
-      color: #0f172a;
-      border: none;
-      padding: 14px;
-      border-radius: 13px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-whatsapp:hover {
-      background: #20bd5a;
-    }
-
-    .btn-clear {
-      background: transparent;
-      border: none;
-      color: var(--red);
+    .remove-btn {
+      padding: 4px 8px;
       font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
+      background: transparent;
+      color: var(--danger);
+      border-color: rgba(239, 83, 80, 0.35);
     }
 
-    /* =========================================================================
-       8. TOAST E RODAPÉ ENXUTO
-       ========================================================================= */
-    .toast-box {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      left: 20px;
-      max-width: 380px;
-      margin-left: auto;
-      background: #18181b;
-      color: #ffffff;
-      border-left: 4px solid var(--gold);
-      padding: 13px 16px;
-      border-radius: 12px;
+    .totals {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .totals-row.grand {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .order-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
       font-size: 0.85rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      z-index: 999;
-      opacity: 0;
-      transform: translateY(15px);
-      pointer-events: none;
-      transition: all 0.22s ease;
-    }
-
-    .toast-box.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .footer {
-      max-width: 1120px;
-      margin: 22px auto 0;
-      padding: 14px 16px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      border-top: 2px solid var(--gold);
-    }
-
-    .footer a {
-      color: var(--gold-dark);
-      font-weight: 700;
-      text-decoration: none;
+      color: var(--gold);
+      min-height: 20px;
     }
   </style>
 </head>
 <body>
-
-  <!-- Faixa Tricolor Italiana -->
-  <div class="italy-stripe" aria-hidden="true"></div>
+  <!-- Faixa tricolor italiana no topo -->
+  <div class="italy-bar" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
 
   <!-- Cabeçalho -->
-  <header class="header">
+  <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="crown-badge" aria-hidden="true">👑</div>
-        <div>
-          <div class="brand-title">King Ventura Pizzaria Delivery</div>
-          <div class="brand-sub">A realeza da pizza • Jardim Tarumã, Campo Grande/MS</div>
-        </div>
+        <h1>King Ventura Pizzaria Delivery</h1>
+        <p>A realeza da pizza • @kingventura_pizzaria</p>
       </div>
-
       <div class="header-actions">
-        <a href="https://instagram.com/kingventura_pizzaria" target="_blank" rel="noopener noreferrer" class="btn-outline">
-          📸 @kingventura_pizzaria
-        </a>
-        <button type="button" id="btnToggleTheme" class="btn-outline">
-          🌙 Tema Escuro
-        </button>
-        <button type="button" id="btnScrollCart" class="btn-cart-top">
-          🛒 Pedido <span id="topCartCount" class="badge-count">0</span>
-        </button>
+        <button type="button" id="themeToggle">Tema Claro</button>
       </div>
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="container">
-
-    <!-- COLUNA ESQUERDA: TAMANHO, SABORES E ADICIONAIS -->
-    <div>
-      <!-- BLOCO 1 (TOPO): TAMANHO E SABORES -->
-      <section class="card">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <span class="step-num">1</span>
-            <div>
-              <h2 class="step-title">Tamanho e Sabores</h2>
-              <p class="step-hint" id="flavorInstruction"></p>
-            </div>
-          </div>
-          <span class="tag-gold" id="selectionCounter">0 / 2 sabores</span>
+  <!-- Conteúdo principal -->
+  <main>
+    <section>
+      <!-- Passo 1: Tamanho -->
+      <div class="card">
+        <div class="card-title">
+          <span>1. Escolha o Tamanho</span>
         </div>
-
-        <div class="size-grid" id="sizeContainer" style="margin-bottom: 14px;">
-          <button type="button" class="select-box active" data-size="grande">
-            <div class="select-box-title">
-              <span>Grande (35 cm)</span>
-              <span class="tag-gold">8 fatias</span>
-            </div>
-            <div class="select-box-sub">1 ou 2 sabores</div>
-            <div class="select-box-price">R$ 35,00 a R$ 40,00</div>
+        <div class="size-grid">
+          <button type="button" class="size-btn active" data-size="brotinho">
+            <strong>Brotinho (25 cm)</strong>
+            <span>Individual • 1 sabor</span>
           </button>
-
-          <button type="button" class="select-box" data-size="brotinho">
-            <div class="select-box-title">
-              <span>Brotinho (25 cm)</span>
-              <span class="tag-gold">Individual</span>
-            </div>
-            <div class="select-box-sub">1 sabor</div>
-            <div class="select-box-price">R$ 15,00 a R$ 23,00</div>
+          <button type="button" class="size-btn" data-size="grande">
+            <strong>Grande (35 cm)</strong>
+            <span>8 fatias • 1 ou 2 sabores</span>
           </button>
-        </div>
-
-        <div class="tabs" id="categoryTabs"></div>
-        <div class="flavor-list" id="flavorList"></div>
-      </section>
-
-      <!-- BLOCO 2 DE CIMA PARA BAIXO: ADICIONAIS COM VALOR EM DESTAQUE -->
-      <section class="card">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <span class="step-num">2</span>
-            <div>
-              <h2 class="step-title">Adicionais da Pizza</h2>
-              <p class="step-hint">Muçarela e Bacon: R$ 7,00 • Demais itens: R$ 5,00</p>
-            </div>
-          </div>
-          <span class="tag-gold" id="addonsSubtotalBadge">R$ 0,00</span>
-        </div>
-
-        <div class="addon-price-banner">
-          <span>🥓 Muçarela e Bacon: R$ 7,00 cada</span>
-          <span>🧀 Demais adicionais: R$ 5,00 cada</span>
-        </div>
-
-        <div class="addons-grid" id="addonsList"></div>
-      </section>
-
-      <!-- RESUMO DA PIZZA ATUAL -->
-      <div class="builder-footer">
-        <div>
-          <div class="builder-summary-label">Pizza Atual</div>
-          <div class="builder-summary-main" id="builderTitle">Grande (35 cm) • Escolha um sabor</div>
-          <div class="builder-summary-sub" id="builderSub">Sem adicionais</div>
-        </div>
-        <div class="builder-cta">
-          <div class="builder-price" id="builderPrice">R$ 0,00</div>
-          <button type="button" id="btnAddPizza" class="btn-add-pizza">+ Adicionar</button>
         </div>
       </div>
-    </div>
 
-    <!-- COLUNA DIREITA: ENTREGA, CARRINHO E ENVIO WHATSAPP -->
-    <aside class="sticky-col" id="checkoutSection">
+      <!-- Passo 2: Sabores -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. Escolha os Sabores</span>
+          <span id="flavorCounter" style="font-size: 0.85rem; color: var(--muted);">0 / 1 selecionado</span>
+        </div>
+        <div class="flavor-grid" id="flavorGrid"></div>
+      </div>
 
-      <!-- ENTREGA POR BAIRRO -->
-      <section class="card">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <span class="step-num">3</span>
-            <div>
-              <h2 class="step-title">Entrega Delivery</h2>
-              <p class="step-hint">Jardim Tarumã, Campo Grande/MS</p>
-            </div>
-          </div>
+      <!-- Passo 3: Adicionais -->
+      <div class="card">
+        <div class="card-title">
+          <span>3. Adicionais da Pizza</span>
+          <button type="button" id="toggleAddonsBtn">Adicionar</button>
+        </div>
+        <div id="addonsPanel" class="addons-panel">
+          <div class="addons-grid" id="addonsGrid"></div>
         </div>
 
-        <div class="form-group autocomplete-wrap">
-          <label class="form-label" for="inputNeighborhood">Bairro *</label>
-          <input
-            type="text"
-            id="inputNeighborhood"
-            class="form-control"
-            placeholder="Digite seu bairro..."
-            autocomplete="off"
-          />
-          <div id="neighborhoodSuggestions" class="suggestions-list hidden"></div>
-        </div>
-
-        <div id="deliveryAlertBox" class="delivery-alert paid hidden">
-          <span id="deliveryAlertText"></span>
-          <strong id="deliveryAlertFee"></strong>
-        </div>
-      </section>
-
-      <!-- CARRINHO -->
-      <section class="card">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <span class="step-num">4</span>
-            <h2 class="step-title">Seu Pedido</h2>
+        <div class="builder-footer">
+          <div class="selected-summary">
+            <div>Valor da pizza: <strong id="builderTotal">R$ 0,00</strong></div>
           </div>
-          <button type="button" id="btnClearCart" class="btn-clear hidden">Limpar</button>
+          <button type="button" class="btn-primary" id="addPizzaBtn">Adicionar ao Pedido</button>
         </div>
+        <div id="builderFeedback" class="feedback-msg"></div>
+      </div>
+    </section>
 
-        <div id="cartList">
-          <div class="cart-empty">Nenhuma pizza adicionada ainda.</div>
+    <!-- Coluna lateral: Carrinho, Entrega e Finalização -->
+    <aside>
+      <div class="card">
+        <div class="card-title">
+          <span>Seu Pedido</span>
         </div>
+        <div id="orderNumberDisplay" class="order-badge">Pedido #0001</div>
 
-        <div class="totals-box">
-          <div class="total-line">
-            <span>Subtotal das pizzas:</span>
-            <strong id="subtotalText">R$ 0,00</strong>
-          </div>
-          <div class="total-line">
-            <span>Entrega:</span>
-            <strong id="shippingText">R$ 0,00</strong>
-          </div>
-          <div class="total-grand">
-            <span>Total:</span>
-            <span id="grandTotalText">R$ 0,00</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- FINALIZAÇÃO NO WHATSAPP -->
-      <section class="card">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <span class="step-num">5</span>
-            <h2 class="step-title">Finalizar no WhatsApp</h2>
-          </div>
+        <div id="cartContainer" class="cart-list">
+          <div class="empty-msg">Nenhuma pizza adicionada ainda.</div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="clientName">Seu Nome *</label>
-          <input type="text" id="clientName" class="form-control" placeholder="Digite seu nome" />
+          <label for="customerName">Seu nome</label>
+          <input type="text" id="customerName" placeholder="Ex.: Lucas" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="clientAddress">Rua e Número *</label>
-          <input type="text" id="clientAddress" class="form-control" placeholder="Ex: Rua das Flores, 123" />
+          <label for="neighborhoodInput">Bairro (Campo Grande/MS)</label>
+          <input type="text" id="neighborhoodInput" list="neighborhoodList" placeholder="Digite ou escolha seu bairro..." autocomplete="off" />
+          <datalist id="neighborhoodList"></datalist>
+          <div id="deliveryStatus" class="delivery-status"></div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="clientRef">Complemento / Referência</label>
-          <input type="text" id="clientRef" class="form-control" placeholder="Ex: Casa, portão preto..." />
+          <label for="addressInput">Endereço completo (rua, número, ponto de referência)</label>
+          <input type="text" id="addressInput" placeholder="Rua, número, casa/apto..." />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="paymentMethod">Forma de Pagamento *</label>
-          <select id="paymentMethod" class="form-control">
-            <option value="Pix">Pix</option>
-            <option value="Cartão">Cartão (Crédito / Débito)</option>
+          <label for="paymentSelect">Forma de pagamento</label>
+          <select id="paymentSelect">
+            <option value="PIX">PIX</option>
+            <option value="Cartão">Cartão</option>
             <option value="Dinheiro">Dinheiro</option>
           </select>
         </div>
 
-        <div class="form-group hidden" id="changeGroup">
-          <label class="form-label" for="clientChange">Troco para quanto?</label>
-          <input type="text" id="clientChange" class="form-control" placeholder="Ex: Troco para R$ 100,00" />
+        <div class="form-group" id="changeGroup" style="display: none;">
+          <label for="changeInput">Troco para quanto?</label>
+          <input type="text" id="changeInput" placeholder="Ex.: R$ 50,00" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="clientNotes">Observações</label>
-          <textarea id="clientNotes" class="form-control" rows="2" placeholder="Observações do pedido..."></textarea>
+          <label for="notesInput">Observações</label>
+          <textarea id="notesInput" rows="2" placeholder="Alguma observação no preparo?"></textarea>
         </div>
 
-        <button type="button" id="btnSendWhatsApp" class="btn-whatsapp">
-          📲 Enviar Pedido (67) 99147-6156
-        </button>
-      </section>
+        <div class="totals">
+          <div class="totals-row">
+            <span>Subtotal das pizzas</span>
+            <span id="subtotalText">R$ 0,00</span>
+          </div>
+          <div class="totals-row">
+            <span>Taxa de entrega</span>
+            <span id="deliveryText">R$ 0,00</span>
+          </div>
+          <div class="totals-row grand">
+            <span>Total</span>
+            <span id="grandTotalText">R$ 0,00</span>
+          </div>
+        </div>
 
+        <button type="button" class="btn-whatsapp" id="sendWhatsappBtn">Enviar Pedido no WhatsApp</button>
+        <div id="checkoutFeedback" class="feedback-msg"></div>
+      </div>
     </aside>
   </main>
-
-  <!-- Rodapé -->
-  <footer class="footer">
-    <strong>King Ventura Pizzaria Delivery</strong> • WhatsApp:
-    <a href="https://wa.me/5567991476156" target="_blank" rel="noopener noreferrer">67991476156</a> •
-    Instagram: <a href="https://instagram.com/kingventura_pizzaria" target="_blank" rel="noopener noreferrer">@kingventura_pizzaria</a>
-  </footer>
-
-  <!-- Toast de Feedback -->
-  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       "use strict";
 
-      /* =======================================================================
-         DADOS OFICIAIS: CONTATO, BAIRROS (JARDIM TARUMÃ ATÉ 10 KM), ADICIONAIS E SABORES
-         ======================================================================= */
-      var WHATSAPP_NUMBER = "5567991476156";
-      var THEME_KEY = "king_ventura_theme_mode";
-      var CRUST_START = "Massa com borda recheada com catupiry, ";
+      const WHATSAPP_NUMBER = "5567991476156";
+      const CRUST_PREFIX = "massa com borda recheada com catupiry";
+      const CREME_PREFIX = `${CRUST_PREFIX}, molho, muçarela`;
+      const CREME_SUFFIX = "creme de leite, azeitonas e orégano";
 
-      // Distâncias em km a partir do Jardim Tarumã em Campo Grande/MS
-      var NEIGHBORHOODS = [
-        { name: "Jardim Tarumã", km: 0.5 },
-        { name: "Coophavila II", km: 1.4 },
-        { name: "Jardim Tijuca", km: 1.9 },
-        { name: "Jardim Batistão", km: 2.2 },
-        { name: "Vila Fernanda", km: 2.5 },
-        { name: "Residencial Oliveira", km: 2.8 },
-        { name: "Jardim Nashiville", km: 2.9 },
-        { name: "Jardim Centenário", km: 3.0 },
-        { name: "Aero Rancho", km: 3.5 },
-        { name: "Jardim Leblon", km: 3.7 },
-        { name: "Guanandi", km: 3.9 },
-        { name: "Jardim Piratininga", km: 4.0 },
-        { name: "União", km: 4.4 },
-        { name: "Caiobá", km: 4.8 },
-        { name: "Vila Jacy", km: 5.0 },
-        { name: "Parque do Lageado", km: 5.3 },
-        { name: "Dom Antônio Barbosa", km: 5.7 },
-        { name: "Jardim Nhanhá", km: 6.0 },
-        { name: "Vila Bandeirante", km: 6.4 },
-        { name: "Marcos Roberto", km: 6.8 },
-        { name: "Jardim Paulista", km: 7.0 },
-        { name: "Vila Taveirópolis", km: 7.3 },
-        { name: "Jardim América", km: 7.6 },
-        { name: "Amambai", km: 7.9 },
-        { name: "Jardim Ouro Preto", km: 8.2 },
-        { name: "Jardim Los Angeles", km: 8.5 },
-        { name: "Vila Carlota", km: 8.8 },
-        { name: "Vila Glória", km: 9.0 },
-        { name: "Centro", km: 9.4 },
-        { name: "Jardim dos Estados", km: 9.7 },
-        { name: "São Francisco", km: 9.9 },
-        { name: "Monte Castelo", km: 10.0 },
-        { name: "Moreninhas", km: 11.5 },
-        { name: "Nova Lima", km: 14.0 }
-      ];
-
-      // Adicionais: Muçarela e Bacon = R$ 7,00; demais = R$ 5,00
-      var ADDONS = [
-        { id: "add-mucarela", name: "Muçarela", price: 7.00 },
-        { id: "add-bacon", name: "Bacon", price: 7.00 },
-        { id: "add-milho", name: "Milho", price: 5.00 },
-        { id: "add-ervilha", name: "Ervilha", price: 5.00 },
-        { id: "add-catupiry", name: "Catupiry", price: 5.00 },
-        { id: "add-cebola", name: "Cebola", price: 5.00 },
-        { id: "add-calabresa", name: "Calabresa", price: 5.00 },
-        { id: "add-azeitonas", name: "Azeitonas", price: 5.00 },
-        { id: "add-frango-desfiado", name: "Frango desfiado", price: 5.00 },
-        { id: "add-presunto", name: "Presunto", price: 5.00 }
-      ];
-
-      // Todos os sabores começam com "Massa com borda recheada com catupiry, " sem repetição redundante
-      var MENU = {
-        grande: [
-          { id: "g-mucarela", name: "Muçarela", cat: "tradicionais", catLabel: "Tradicional", price: 35.00, desc: CRUST_START + "molho, muçarela, azeitonas e orégano." },
-          { id: "g-calabresa", name: "Calabresa", cat: "tradicionais", catLabel: "Tradicional", price: 35.00, desc: CRUST_START + "molho, muçarela, calabresa, cebola, azeitonas e orégano." },
-          { id: "g-catupiry", name: "Catupiry", cat: "tradicionais", catLabel: "Tradicional", price: 35.00, desc: CRUST_START + "molho, muçarela, azeitonas e orégano." },
-          { id: "g-presunto", name: "Presunto", cat: "tradicionais", catLabel: "Tradicional", price: 35.00, desc: CRUST_START + "molho, muçarela, presunto, azeitonas e orégano." },
-          { id: "g-presunto-catupiry", name: "Presunto com Catupiry", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, presunto, azeitonas e orégano." },
-          { id: "g-calabresa-catupiry", name: "Calabresa com Catupiry", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, calabresa, azeitonas e orégano." },
-          { id: "g-frango-catupiry", name: "Frango com Catupiry", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, frango desfiado, azeitonas e orégano." },
-          { id: "g-brasileira", name: "Brasileira", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano." },
-          { id: "g-cremosa", name: "Cremosa", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, creme de leite, azeitonas e orégano." },
-          { id: "g-lombo-creme", name: "Lombo ao Creme", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, lombinho, creme de leite, azeitonas e orégano." },
-          { id: "g-frango-milho-tomate", name: "Frango com Milho e Tomate", cat: "especiais", catLabel: "Especial", price: 40.00, desc: CRUST_START + "molho, muçarela, frango desfiado, milho verde, tomate e orégano." }
-        ],
+      // Cardápio completo da Brotinho (25 cm) e Grande (35 cm)
+      const MENU_DATA = {
         brotinho: [
-          { id: "b-mucarela", name: "Muçarela", cat: "classico", catLabel: "Clássico", price: 15.00, desc: CRUST_START + "molho, muçarela, azeitonas e orégano." },
-          { id: "b-calabresa", name: "Calabresa", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, calabresa, cebola, azeitonas e orégano." },
-          { id: "b-catupiry", name: "Catupiry", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, azeitonas e orégano." },
-          { id: "b-calabresa-catupiry", name: "Calabresa com Catupiry", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, calabresa, azeitonas e orégano." },
-          { id: "b-frango-catupiry", name: "Frango com Catupiry", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, frango desfiado, azeitonas e orégano." },
-          { id: "b-presunto", name: "Presunto", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, presunto, cebola, azeitonas e orégano." },
-          { id: "b-presunto-catupiry", name: "Presunto com Catupiry", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, presunto, azeitonas e orégano." },
-          { id: "b-brasileira", name: "Brasileira", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano." },
-          { id: "b-frango-milho-tomate", name: "Frango com Milho e Tomate", cat: "tradicionais", catLabel: "Tradicional", price: 20.00, desc: CRUST_START + "molho, muçarela, frango desfiado, milho verde, tomate e orégano." },
-          { id: "b-baiana", name: "Baiana", cat: "especiais", catLabel: "Especial", price: 23.00, desc: CRUST_START + "molho, muçarela, calabresa, bacon, molho de pimenta, cebola, azeitonas e orégano." },
-          { id: "b-bacon", name: "Bacon", cat: "especiais", catLabel: "Especial", price: 23.00, desc: CRUST_START + "molho, muçarela, bacon, cebola, azeitonas e orégano." },
-          { id: "b-cremosa", name: "Cremosa", cat: "especiais", catLabel: "Especial", price: 23.00, desc: CRUST_START + "molho, muçarela, creme de leite, azeitonas e orégano." },
-          { id: "b-lombo-creme", name: "Lombo ao Creme", cat: "especiais", catLabel: "Especial", price: 23.00, desc: CRUST_START + "molho, muçarela, lombinho, creme de leite, azeitonas e orégano." }
+          { name: "Muçarela", category: "Clássico", price: 15, ingredients: `${CRUST_PREFIX}, molho, muçarela, azeitonas e orégano` },
+          { name: "Calabresa", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, cebola, azeitonas e orégano` },
+          { name: "Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, catupiry, azeitonas e orégano` },
+          { name: "Calabresa com Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, catupiry, azeitonas e orégano` },
+          { name: "Frango com Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano` },
+          { name: "Presunto", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, cebola, azeitonas e orégano` },
+          { name: "Presunto com Catupiry", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, catupiry, azeitonas e orégano` },
+          { name: "Brasileira", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano` },
+          { name: "Frango com Milho e Tomate", category: "Tradicional", price: 20, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, milho verde, tomate, azeitonas e orégano` },
+          { name: "Baiana", category: "Especial", price: 23, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, bacon, molho de pimenta, cebola, azeitonas e orégano` },
+          { name: "Bacon", category: "Especial", price: 23, ingredients: `${CRUST_PREFIX}, molho, muçarela, bacon, cebola, azeitonas e orégano` },
+          { name: "Cremosa", category: "Especial", price: 23, ingredients: `${CRUST_PREFIX}, molho, muçarela, catupiry, creme de leite, azeitonas e orégano` },
+          { name: "Lombo ao Creme", category: "Especial", price: 23, ingredients: `${CREME_PREFIX}, lombinho, ${CREME_SUFFIX}` },
+          { name: "Presunto ao Creme", category: "Especial", price: 23, ingredients: `${CREME_PREFIX}, presunto, ${CREME_SUFFIX}` }
+        ],
+        grande: [
+          { name: "Muçarela", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, azeitonas e orégano` },
+          { name: "Calabresa", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, cebola, azeitonas e orégano` },
+          { name: "Catupiry", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, catupiry, azeitonas e orégano` },
+          { name: "Presunto", category: "Tradicional", price: 35, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, azeitonas e orégano` },
+          { name: "Presunto com Catupiry", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, presunto, catupiry, azeitonas e orégano` },
+          { name: "Calabresa com Catupiry", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, calabresa, catupiry, azeitonas e orégano` },
+          { name: "Frango com Catupiry", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano` },
+          { name: "Brasileira", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano` },
+          { name: "Cremosa", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, creme de leite, catupiry, azeitonas e orégano` },
+          { name: "Lombo ao Creme", category: "Especial", price: 40, ingredients: `${CREME_PREFIX}, lombinho, ${CREME_SUFFIX}` },
+          { name: "Presunto ao Creme", category: "Especial", price: 40, ingredients: `${CREME_PREFIX}, presunto, ${CREME_SUFFIX}` },
+          { name: "Frango com Milho e Tomate", category: "Especial", price: 40, ingredients: `${CRUST_PREFIX}, molho, muçarela, frango desfiado, milho verde, tomate, azeitonas e orégano` }
         ]
       };
 
-      /* =======================================================================
-         ESTADO DA APLICAÇÃO
-         ======================================================================= */
-      var appState = {
-        darkTheme: false,
-        size: "grande",
-        category: "todos",
-        selectedFlavors: [],
-        addonsQty: {},
-        neighborhoodInput: "",
-        selectedNeighborhood: null,
-        cart: []
+      const ADDONS_DATA = [
+        { id: "mucarela", name: "Muçarela", price: 7 },
+        { id: "bacon", name: "Bacon", price: 7 },
+        { id: "milho", name: "Milho", price: 5 },
+        { id: "ervilha", name: "Ervilha", price: 5 },
+        { id: "catupiry", name: "Catupiry", price: 5 },
+        { id: "cebola", name: "Cebola", price: 5 },
+        { id: "calabresa", name: "Calabresa", price: 5 },
+        { id: "azeitonas", name: "Azeitonas", price: 5 },
+        { id: "frango", name: "Frango desfiado", price: 5 },
+        { id: "presunto", name: "Presunto", price: 5 }
+      ];
+
+      // Distâncias em km a partir do Jardim Tarumã (Campo Grande/MS) até 10 km
+      const NEIGHBORHOOD_KM = {
+        "jardim tarumã": 0.5,
+        "jardim taruma": 0.5,
+        "tarumã": 0.5,
+        "taruma": 0.5,
+        "vila piratininga": 2.0,
+        "jardim batistão": 2.2,
+        "jardim batistao": 2.2,
+        "vila jacy": 2.5,
+        "jardim carioca": 2.8,
+        "coophavila ii": 3.0,
+        "coophavila 2": 3.0,
+        "coophavila": 3.0,
+        "jardim aero rancho": 3.5,
+        "aero rancho": 3.5,
+        "parque do sol": 4.2,
+        "jardim santa emília": 4.5,
+        "jardim santa emilia": 4.5,
+        "vila nova campo grande": 5.0,
+        "jardim dos estados": 5.8,
+        "centro": 6.5,
+        "tiradentes": 7.2,
+        "moreninha": 8.0,
+        "vila moreninha": 8.0,
+        "nova lima": 9.5
       };
 
-      var toastTimer = null;
+      let currentSize = "brotinho";
+      let selectedFlavors = [];
+      let addonQuantities = {};
+      let addonsExpanded = false;
+      let cart = [];
 
-      /* =======================================================================
-         FUNÇÕES AUXILIARES
-         ======================================================================= */
-      function formatMoney(value) {
-        return "R$ " + Number(value || 0).toFixed(2).replace(".", ",");
-      }
-
-      function normalize(str) {
-        return String(str || "")
+      function normalizeText(str) {
+        return (str || "")
           .toLowerCase()
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
           .trim();
       }
 
-      function showToast(msg) {
-        var el = document.getElementById("toastBox");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove("show");
-        }, 2600);
+      function formatBRL(value) {
+        return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       }
 
-      /* =======================================================================
-         TEMA CLARO / ESCURO (localStorage)
-         ======================================================================= */
-      function loadTheme() {
+      function setFeedback(elementId, message) {
+        const el = document.getElementById(elementId);
+        if (el) el.textContent = message;
+      }
+
+      function safeGetStorage(key, fallback) {
         try {
-          var saved = window.localStorage.getItem(THEME_KEY);
-          appState.darkTheme = saved === "dark";
-        } catch (err) {
-          appState.darkTheme = false;
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
         }
-        applyTheme();
       }
 
-      function saveTheme() {
+      function safeSetStorage(key, value) {
         try {
-          window.localStorage.setItem(THEME_KEY, appState.darkTheme ? "dark" : "light");
-        } catch (err) {}
-      }
-
-      function applyTheme() {
-        var btn = document.getElementById("btnToggleTheme");
-        if (appState.darkTheme) {
-          document.body.classList.add("dark-theme");
-          if (btn) btn.textContent = "☀️ Tema Claro";
-        } else {
-          document.body.classList.remove("dark-theme");
-          if (btn) btn.textContent = "🌙 Tema Escuro";
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Ignora bloqueio de armazenamento em ambientes restritos
         }
       }
 
-      function toggleTheme() {
-        appState.darkTheme = !appState.darkTheme;
-        saveTheme();
-        applyTheme();
+      function getNextOrderNumber() {
+        const saved = parseInt(safeGetStorage("kv_order_seq", "0"), 10);
+        const next = (Number.isNaN(saved) ? 0 : saved) + 1;
+        return String(next).padStart(4, "0");
       }
 
-      /* =======================================================================
-         CÁLCULO DE SABORES, ADICIONAIS E FRETE
-         ======================================================================= */
-      function getCatalog() {
-        return MENU[appState.size] || [];
+      function updateOrderBadge() {
+        document.getElementById("orderNumberDisplay").textContent = `Pedido #${getNextOrderNumber()}`;
       }
 
-      function getMaxFlavors() {
-        return appState.size === "grande" ? 2 : 1;
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        safeSetStorage("kv_theme", theme);
+        document.getElementById("themeToggle").textContent = theme === "dark" ? "Tema Claro" : "Tema Escuro";
       }
 
-      function getSelectedAddons() {
-        var out = [];
-        for (var i = 0; i < ADDONS.length; i++) {
-          var item = ADDONS[i];
-          var qty = appState.addonsQty[item.id] || 0;
-          if (qty > 0) {
-            out.push({
-              id: item.id,
-              name: item.name,
-              unitPrice: item.price,
-              qty: qty,
-              total: item.price * qty
-            });
-          }
-        }
-        return out;
-      }
-
-      function getAddonsTotal() {
-        var list = getSelectedAddons();
-        var sum = 0;
-        for (var i = 0; i < list.length; i++) {
-          sum += list[i].total;
-        }
-        return sum;
-      }
-
-      function getPizzaPrice() {
-        if (appState.selectedFlavors.length === 0) return 0;
-        var catalog = getCatalog();
-        var maxPrice = 0;
-
-        for (var i = 0; i < appState.selectedFlavors.length; i++) {
-          var id = appState.selectedFlavors[i];
-          for (var j = 0; j < catalog.length; j++) {
-            if (catalog[j].id === id && catalog[j].price > maxPrice) {
-              maxPrice = catalog[j].price;
-            }
-          }
-        }
-        return maxPrice + getAddonsTotal();
-      }
-
-      function findNeighborhood(query) {
-        var q = normalize(query);
-        if (!q) return null;
-
-        for (var i = 0; i < NEIGHBORHOODS.length; i++) {
-          if (normalize(NEIGHBORHOODS[i].name) === q) {
-            return NEIGHBORHOODS[i];
-          }
-        }
-
-        if (q.length >= 3) {
-          for (var j = 0; j < NEIGHBORHOODS.length; j++) {
-            var n = normalize(NEIGHBORHOODS[j].name);
-            if (n.indexOf(q) !== -1 || q.indexOf(n) !== -1) {
-              return NEIGHBORHOODS[j];
-            }
-          }
-        }
-        return null;
-      }
-
-      function getFeeByKm(km) {
-        if (km <= 3.0) return 0;
-        if (km <= 4.0) return 5.00;
-        if (km <= 5.0) return 6.00;
-        if (km <= 6.0) return 7.00;
-        if (km <= 7.0) return 8.00;
-        if (km <= 8.0) return 9.00;
-        if (km <= 9.0) return 10.00;
-        if (km <= 10.0) return 11.00;
-        return -1;
-      }
-
-      function getDeliveryInfo() {
-        var typed = appState.neighborhoodInput.trim();
-        if (!typed) {
-          return { active: false, valid: false, fee: 0, label: "", message: "", badge: "", type: "paid" };
-        }
-
-        var match = appState.selectedNeighborhood || findNeighborhood(typed);
-        var label = match ? match.name : typed;
-
-        if (!match) {
-          return {
-            active: true,
-            valid: true,
-            fee: 0,
-            label: label,
-            message: "Taxa de entrega para " + label + ": a confirmar no WhatsApp",
-            badge: "WhatsApp",
-            type: "paid"
-          };
-        }
-
-        var fee = getFeeByKm(match.km);
-        if (fee < 0) {
-          return {
-            active: true,
-            valid: false,
-            fee: 0,
-            label: label,
-            message: "Entrega indisponível para " + label + ".",
-            badge: "Indisponível",
-            type: "out"
-          };
-        }
-
-        if (fee === 0) {
-          return {
-            active: true,
-            valid: true,
-            fee: 0,
-            label: label,
-            message: "Você ganhou entrega grátis para " + label + "!",
-            badge: "GRÁTIS",
-            type: "free"
-          };
-        }
-
-        return {
-          active: true,
-          valid: true,
-          fee: fee,
-          label: label,
-          message: "Taxa de entrega para " + label + ": " + formatMoney(fee),
-          badge: formatMoney(fee),
-          type: "paid"
-        };
-      }
-
-      /* =======================================================================
-         RENDERIZAÇÃO
-         ======================================================================= */
-      function renderTabs() {
-        var el = document.getElementById("categoryTabs");
-        if (!el) return;
-
-        var tabs = appState.size === "grande"
-          ? [
-              { id: "todos", label: "Todos (R$ 35 e R$ 40)" },
-              { id: "tradicionais", label: "Tradicionais (R$ 35,00)" },
-              { id: "especiais", label: "Especiais (R$ 40,00)" }
-            ]
-          : [
-              { id: "todos", label: "Todos (R$ 15 a R$ 23)" },
-              { id: "classico", label: "Clássico (R$ 15,00)" },
-              { id: "tradicionais", label: "Tradicionais (R$ 20,00)" },
-              { id: "especiais", label: "Especiais (R$ 23,00)" }
-            ];
-
-        var html = "";
-        for (var i = 0; i < tabs.length; i++) {
-          var t = tabs[i];
-          var cls = appState.category === t.id ? "tab-btn active" : "tab-btn";
-          html += '<button type="button" class="' + cls + '" data-cat="' + t.id + '">' + t.label + "</button>";
-        }
-        el.innerHTML = html;
+      function initTheme() {
+        applyTheme(safeGetStorage("kv_theme", "dark"));
       }
 
       function renderFlavors() {
-        var el = document.getElementById("flavorList");
-        if (!el) return;
+        const grid = document.getElementById("flavorGrid");
+        const list = MENU_DATA[currentSize] || [];
+        grid.innerHTML = "";
 
-        var catalog = getCatalog();
-        var filtered = [];
-        for (var i = 0; i < catalog.length; i++) {
-          if (appState.category === "todos" || catalog[i].cat === appState.category) {
-            filtered.push(catalog[i]);
+        list.forEach((item) => {
+          const isSelected = selectedFlavors.some((f) => f.name === item.name);
+          const div = document.createElement("div");
+          div.className = `flavor-item${isSelected ? " selected" : ""}`;
+          div.setAttribute("role", "button");
+          div.setAttribute("tabindex", "0");
+          div.innerHTML = `
+            <div>
+              <div class="flavor-tag">${item.category}</div>
+              <div class="flavor-top">
+                <div class="flavor-name">${item.name}</div>
+                <div class="flavor-price">${formatBRL(item.price)}</div>
+              </div>
+            </div>
+            <div class="flavor-desc">${item.ingredients}</div>
+          `;
+          const handleSelect = () => toggleFlavor(item);
+          div.addEventListener("click", handleSelect);
+          div.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleSelect();
+            }
+          });
+          grid.appendChild(div);
+        });
+
+        updateFlavorCounter();
+        updateBuilderTotal();
+      }
+
+      function toggleFlavor(item) {
+        setFeedback("builderFeedback", "");
+        const idx = selectedFlavors.findIndex((f) => f.name === item.name);
+        if (idx >= 0) {
+          selectedFlavors.splice(idx, 1);
+        } else if (currentSize === "brotinho") {
+          selectedFlavors = [item];
+        } else {
+          if (selectedFlavors.length >= 2) {
+            selectedFlavors.shift();
           }
+          selectedFlavors.push(item);
         }
+        renderFlavors();
+      }
 
-        var html = "";
-        for (var j = 0; j < filtered.length; j++) {
-          var f = filtered[j];
-          var isSel = appState.selectedFlavors.indexOf(f.id) !== -1;
-          var itemClass = isSel ? "flavor-item selected" : "flavor-item";
-          var btnTxt = isSel ? "Selecionado ✓" : "Escolher";
-
-          html +=
-            '<button type="button" class="' + itemClass + '" data-flavor-id="' + f.id + '">' +
-              '<div class="flavor-info">' +
-                '<div class="flavor-name-row">' +
-                  '<span class="flavor-name">' + f.name + "</span>" +
-                  '<span class="flavor-cat-badge">' + f.catLabel + "</span>" +
-                "</div>" +
-                '<div class="flavor-desc">' + f.desc + "</div>" +
-              "</div>" +
-              '<div class="flavor-action">' +
-                '<span class="flavor-price">' + formatMoney(f.price) + "</span>" +
-                '<span class="flavor-btn-pill">' + btnTxt + "</span>" +
-              "</div>" +
-            "</button>";
-        }
-        el.innerHTML = html;
+      function updateFlavorCounter() {
+        const max = currentSize === "brotinho" ? 1 : 2;
+        document.getElementById("flavorCounter").textContent =
+          `${selectedFlavors.length} / ${max} selecionado${max > 1 ? "s" : ""}`;
       }
 
       function renderAddons() {
-        var el = document.getElementById("addonsList");
-        if (!el) return;
+        const grid = document.getElementById("addonsGrid");
+        grid.innerHTML = "";
+        ADDONS_DATA.forEach((addon) => {
+          const qty = addonQuantities[addon.id] || 0;
+          const row = document.createElement("div");
+          row.className = "addon-row";
+          row.innerHTML = `
+            <div class="addon-info">
+              <strong>${addon.name}</strong>
+              <span>+ ${formatBRL(addon.price)}</span>
+            </div>
+            <div class="qty-box">
+              <button type="button" data-addon-dec="${addon.id}">-</button>
+              <span>${qty}</span>
+              <button type="button" data-addon-inc="${addon.id}">+</button>
+            </div>
+          `;
+          grid.appendChild(row);
+        });
 
-        var html = "";
-        for (var i = 0; i < ADDONS.length; i++) {
-          var add = ADDONS[i];
-          var qty = appState.addonsQty[add.id] || 0;
-          var cardClass = qty > 0 ? "addon-card active" : "addon-card";
+        grid.querySelectorAll("[data-addon-inc]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-addon-inc");
+            addonQuantities[id] = (addonQuantities[id] || 0) + 1;
+            renderAddons();
+            updateBuilderTotal();
+          });
+        });
 
-          html +=
-            '<div class="' + cardClass + '">' +
-              "<div>" +
-                '<div class="addon-name">' + add.name + "</div>" +
-                '<div class="addon-price">+ ' + formatMoney(add.price) + "</div>" +
-              "</div>" +
-              '<div class="addon-stepper">' +
-                '<button type="button" class="qty-btn" data-addon-id="' + add.id + '" data-addon-op="dec">−</button>' +
-                '<span class="addon-qty">' + qty + "</span>" +
-                '<button type="button" class="qty-btn" data-addon-id="' + add.id + '" data-addon-op="inc">+</button>' +
-              "</div>" +
-            "</div>";
-        }
-        el.innerHTML = html;
+        grid.querySelectorAll("[data-addon-dec]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-addon-dec");
+            addonQuantities[id] = Math.max(0, (addonQuantities[id] || 0) - 1);
+            renderAddons();
+            updateBuilderTotal();
+          });
+        });
       }
 
-      function updateBuilder() {
-        var max = getMaxFlavors();
-        var instr = document.getElementById("flavorInstruction");
-        var counter = document.getElementById("selectionCounter");
-        var titleEl = document.getElementById("builderTitle");
-        var subEl = document.getElementById("builderSub");
-        var priceEl = document.getElementById("builderPrice");
-        var badgeEl = document.getElementById("addonsSubtotalBadge");
+      function calculatePizzaPrice() {
+        if (selectedFlavors.length === 0) return 0;
+        const basePrice = Math.max(...selectedFlavors.map((f) => f.price));
+        const addonsPrice = ADDONS_DATA.reduce(
+          (sum, addon) => sum + (addonQuantities[addon.id] || 0) * addon.price,
+          0
+        );
+        return basePrice + addonsPrice;
+      }
 
-        if (instr) {
-          instr.textContent = appState.size === "grande"
-            ? "1 ou 2 sabores (meio a meio vale o maior sabor)"
-            : "1 sabor (tamanho individual)";
+      function updateBuilderTotal() {
+        document.getElementById("builderTotal").textContent = formatBRL(calculatePizzaPrice());
+      }
+
+      function setAddonsExpanded(expanded) {
+        addonsExpanded = Boolean(expanded);
+        const panel = document.getElementById("addonsPanel");
+        const btn = document.getElementById("toggleAddonsBtn");
+        if (panel) {
+          panel.classList.toggle("open", addonsExpanded);
         }
-
-        if (counter) {
-          counter.textContent = appState.selectedFlavors.length + " / " + max + (max > 1 ? " sabores" : " sabor");
-        }
-
-        var sizeTitle = appState.size === "grande" ? "Grande (35 cm)" : "Brotinho (25 cm)";
-        var catalog = getCatalog();
-        var names = [];
-
-        for (var i = 0; i < appState.selectedFlavors.length; i++) {
-          for (var j = 0; j < catalog.length; j++) {
-            if (catalog[j].id === appState.selectedFlavors[i]) {
-              names.push(catalog[j].name);
-            }
-          }
-        }
-
-        if (titleEl) {
-          if (names.length === 0) {
-            titleEl.textContent = sizeTitle + " • Escolha um sabor";
-          } else if (names.length === 1) {
-            titleEl.textContent = sizeTitle + " • " + names[0];
-          } else {
-            titleEl.textContent = sizeTitle + " • Meio a meio: " + names[0] + " / " + names[1];
-          }
-        }
-
-        var addonsList = getSelectedAddons();
-        var addonsTotal = getAddonsTotal();
-        if (badgeEl) badgeEl.textContent = formatMoney(addonsTotal);
-
-        if (subEl) {
-          if (addonsList.length === 0) {
-            subEl.textContent = "Sem adicionais";
-          } else {
-            var parts = [];
-            for (var a = 0; a < addonsList.length; a++) {
-              var ad = addonsList[a];
-              parts.push(ad.qty > 1 ? (ad.qty + "x " + ad.name) : ad.name);
-            }
-            subEl.textContent = "Adicionais: " + parts.join(", ");
-          }
-        }
-
-        if (priceEl) {
-          priceEl.textContent = formatMoney(getPizzaPrice());
+        if (btn) {
+          btn.textContent = addonsExpanded ? "Ocultar adicionais" : "Adicionar";
         }
       }
 
-      function renderCart() {
-        var listEl = document.getElementById("cartList");
-        var topCount = document.getElementById("topCartCount");
-        var btnClear = document.getElementById("btnClearCart");
-        var subEl = document.getElementById("subtotalText");
-        var shipEl = document.getElementById("shippingText");
-        var totalEl = document.getElementById("grandTotalText");
-
-        var qtyTotal = 0;
-        var subtotal = 0;
-
-        for (var i = 0; i < appState.cart.length; i++) {
-          qtyTotal += appState.cart[i].qty;
-          subtotal += appState.cart[i].unitPrice * appState.cart[i].qty;
+      function addCurrentPizzaToCart() {
+        if (selectedFlavors.length === 0) {
+          setFeedback("builderFeedback", "Selecione pelo menos 1 sabor para adicionar.");
+          return;
         }
+        setFeedback("builderFeedback", "");
 
-        if (topCount) topCount.textContent = qtyTotal;
+        const sizeLabel = currentSize === "brotinho" ? "Brotinho (25 cm)" : "Grande (35 cm)";
+        const flavorNames = selectedFlavors.map((f) => f.name).join(" / ");
+        const chosenAddons = ADDONS_DATA
+          .filter((a) => (addonQuantities[a.id] || 0) > 0)
+          .map((a) => ({
+            name: a.name,
+            qty: addonQuantities[a.id],
+            price: a.price
+          }));
 
-        if (listEl) {
-          if (appState.cart.length === 0) {
-            if (btnClear) btnClear.classList.add("hidden");
-            listEl.innerHTML = '<div class="cart-empty">Nenhuma pizza adicionada ainda.</div>';
-          } else {
-            if (btnClear) btnClear.classList.remove("hidden");
-            var html = "";
-            for (var k = 0; k < appState.cart.length; k++) {
-              var item = appState.cart[k];
-              var extra = item.addonsLabel
-                ? '<div class="cart-item-extra">+ ' + item.addonsLabel + "</div>"
-                : "";
-              html +=
-                '<div class="cart-item">' +
-                  "<div>" +
-                    '<div class="cart-item-title">' + item.sizeTitle + "</div>" +
-                    '<div class="cart-item-sub">' + item.flavorLabel + "</div>" +
-                    extra +
-                    '<div class="cart-item-price">' + formatMoney(item.unitPrice * item.qty) + "</div>" +
-                  "</div>" +
-                  '<div class="qty-controls">' +
-                    '<button type="button" class="qty-btn" data-cart-op="dec" data-cart-idx="' + k + '">−</button>' +
-                    "<strong>" + item.qty + "</strong>" +
-                    '<button type="button" class="qty-btn" data-cart-op="inc" data-cart-idx="' + k + '">+</button>' +
-                  "</div>" +
-                "</div>";
-            }
-            listEl.innerHTML = html;
-          }
-        }
+        cart.push({
+          id: Date.now() + Math.random(),
+          sizeLabel,
+          flavorNames,
+          addons: chosenAddons,
+          price: calculatePizzaPrice()
+        });
 
-        var deliv = getDeliveryInfo();
-        var fee = deliv.valid ? deliv.fee : 0;
-        var grandTotal = subtotal + fee;
-
-        if (subEl) subEl.textContent = formatMoney(subtotal);
-        if (shipEl) {
-          if (!deliv.active) {
-            shipEl.textContent = "R$ 0,00";
-          } else if (!deliv.valid) {
-            shipEl.textContent = "Indisponível";
-          } else {
-            shipEl.textContent = fee === 0 ? "Grátis" : formatMoney(fee);
-          }
-        }
-        if (totalEl) totalEl.textContent = formatMoney(grandTotal);
-      }
-
-      function updateDeliveryDisplay() {
-        var box = document.getElementById("deliveryAlertBox");
-        var txt = document.getElementById("deliveryAlertText");
-        var badge = document.getElementById("deliveryAlertFee");
-        var deliv = getDeliveryInfo();
-
-        if (!box) return;
-
-        if (!deliv.active) {
-          box.classList.add("hidden");
-        } else {
-          box.classList.remove("hidden");
-          box.className = "delivery-alert " + deliv.type;
-          if (txt) txt.textContent = deliv.message;
-          if (badge) badge.textContent = deliv.badge;
-        }
-
+        selectedFlavors = [];
+        addonQuantities = {};
+        setAddonsExpanded(false);
+        renderFlavors();
+        renderAddons();
         renderCart();
       }
 
-      function renderSuggestions(query) {
-        var box = document.getElementById("neighborhoodSuggestions");
-        if (!box) return;
+      function getDeliveryFeeByNeighborhood(rawNeighborhood) {
+        const clean = normalizeText(rawNeighborhood);
+        if (!clean) return { valid: false, fee: 0, km: null, message: "", type: "" };
 
-        var q = normalize(query);
-        if (!q) {
-          box.classList.add("hidden");
-          box.innerHTML = "";
-          return;
-        }
-
-        var matches = [];
-        for (var i = 0; i < NEIGHBORHOODS.length; i++) {
-          if (normalize(NEIGHBORHOODS[i].name).indexOf(q) !== -1) {
-            matches.push(NEIGHBORHOODS[i]);
-          }
-        }
-
-        if (matches.length === 0) {
-          box.classList.add("hidden");
-          box.innerHTML = "";
-          return;
-        }
-
-        var html = "";
-        for (var j = 0; j < matches.length; j++) {
-          var m = matches[j];
-          var f = getFeeByKm(m.km);
-          var tag = f === 0 ? "Grátis" : (f > 0 ? formatMoney(f) : "Indisponível");
-          html +=
-            '<div class="suggestion-item" data-nb-choice="' + m.name + '">' +
-              "<span>" + m.name + "</span>" +
-              "<strong>" + tag + "</strong>" +
-            "</div>";
-        }
-        box.innerHTML = html;
-        box.classList.remove("hidden");
-      }
-
-      /* =======================================================================
-         AÇÕES E ENVIO PARA O WHATSAPP
-         ======================================================================= */
-      function setSize(newSize) {
-        if (appState.size === newSize) return;
-        appState.size = newSize;
-        appState.category = "todos";
-        appState.selectedFlavors = [];
-
-        var btns = document.querySelectorAll("#sizeContainer .select-box");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.toggle("active", btns[i].getAttribute("data-size") === newSize);
-        }
-
-        renderTabs();
-        renderFlavors();
-        updateBuilder();
-      }
-
-      function toggleFlavor(flavorId) {
-        var max = getMaxFlavors();
-        var idx = appState.selectedFlavors.indexOf(flavorId);
-
-        if (idx !== -1) {
-          appState.selectedFlavors.splice(idx, 1);
-        } else if (max === 1) {
-          appState.selectedFlavors = [flavorId];
-        } else if (appState.selectedFlavors.length < 2) {
-          appState.selectedFlavors.push(flavorId);
-        }
-
-        renderFlavors();
-        updateBuilder();
-      }
-
-      function changeAddon(addonId, op) {
-        var cur = appState.addonsQty[addonId] || 0;
-        var next = op === "inc" ? cur + 1 : Math.max(0, cur - 1);
-        if (next === 0) {
-          delete appState.addonsQty[addonId];
-        } else {
-          appState.addonsQty[addonId] = next;
-        }
-        renderAddons();
-        updateBuilder();
-      }
-
-      function addPizzaToCart() {
-        if (appState.selectedFlavors.length === 0) {
-          showToast("Escolha pelo menos 1 sabor.");
-          return;
-        }
-
-        var catalog = getCatalog();
-        var names = [];
-        for (var i = 0; i < appState.selectedFlavors.length; i++) {
-          for (var j = 0; j < catalog.length; j++) {
-            if (catalog[j].id === appState.selectedFlavors[i]) {
-              names.push(catalog[j].name);
-            }
-          }
-        }
-
-        var addonsList = getSelectedAddons();
-        var addonParts = [];
-        var addonKeyParts = [];
-        for (var a = 0; a < addonsList.length; a++) {
-          var ad = addonsList[a];
-          addonParts.push(ad.qty > 1 ? (ad.qty + "x " + ad.name) : ad.name);
-          addonKeyParts.push(ad.id + ":" + ad.qty);
-        }
-
-        var sizeTitle = appState.size === "grande" ? "Grande (35 cm)" : "Brotinho (25 cm)";
-        var flavorLabel = names.length === 2 ? "1/2 " + names[0] + " + 1/2 " + names[1] : names[0];
-        var addonsLabel = addonParts.join(", ");
-        var unitPrice = getPizzaPrice();
-        var key = appState.size + "|" + appState.selectedFlavors.slice().sort().join(",") + "|" + addonKeyParts.sort().join(";");
-
-        var merged = false;
-        for (var k = 0; k < appState.cart.length; k++) {
-          if (appState.cart[k].key === key) {
-            appState.cart[k].qty += 1;
-            merged = true;
+        let matchedKm = null;
+        for (const [key, km] of Object.entries(NEIGHBORHOOD_KM)) {
+          if (clean === key || clean.includes(key)) {
+            matchedKm = km;
             break;
           }
         }
 
-        if (!merged) {
-          appState.cart.push({
-            key: key,
-            sizeTitle: sizeTitle,
-            flavorLabel: flavorLabel,
-            addonsLabel: addonsLabel,
-            unitPrice: unitPrice,
-            qty: 1
+        if (matchedKm === null) {
+          const kmMatch = clean.match(/(\d+(?:[.,]\d+)?)\s*km/);
+          if (kmMatch) {
+            matchedKm = parseFloat(kmMatch[1].replace(",", "."));
+          }
+        }
+
+        if (matchedKm === null) {
+          return { valid: false, fee: 0, km: null, message: "", type: "" };
+        }
+
+        if (matchedKm > 10) {
+          return {
+            valid: true,
+            fee: 0,
+            km: matchedKm,
+            message: "Entrega disponível até 10 km a partir do Jardim Tarumã.",
+            type: "paid"
+          };
+        }
+
+        if (matchedKm <= 3) {
+          return {
+            valid: true,
+            fee: 0,
+            km: matchedKm,
+            message: `Você ganhou entrega grátis para ${rawNeighborhood.trim()}!`,
+            type: "free"
+          };
+        }
+
+        let fee = 5;
+        if (matchedKm > 4) {
+          fee = 5 + Math.ceil(matchedKm - 4);
+        }
+
+        return {
+          valid: true,
+          fee,
+          km: matchedKm,
+          message: `Taxa de entrega para ${rawNeighborhood.trim()}: ${formatBRL(fee)}`,
+          type: "paid"
+        };
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cartContainer");
+        if (cart.length === 0) {
+          container.innerHTML = `<div class="empty-msg">Nenhuma pizza adicionada ainda.</div>`;
+        } else {
+          container.innerHTML = "";
+          cart.forEach((item) => {
+            const addonsText = item.addons.length
+              ? "Adicionais: " + item.addons.map((a) => `${a.qty}x ${a.name}`).join(", ")
+              : "Sem adicionais";
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.innerHTML = `
+              <div>
+                <div class="cart-item-title">${item.sizeLabel} — ${item.flavorNames}</div>
+                <div class="cart-item-sub">${addonsText}</div>
+                <div class="cart-item-title" style="color: var(--gold); margin-top: 4px;">${formatBRL(item.price)}</div>
+              </div>
+              <button type="button" class="remove-btn" data-remove="${item.id}">Remover</button>
+            `;
+            container.appendChild(div);
           });
-        }
 
-        appState.selectedFlavors = [];
-        appState.addonsQty = {};
-        renderFlavors();
-        renderAddons();
-        updateBuilder();
-        renderCart();
-        showToast("Pizza adicionada ao pedido!");
-      }
-
-      function sendOrderWhatsApp() {
-        if (appState.cart.length === 0) {
-          showToast("Adicione uma pizza ao pedido antes de enviar.");
-          return;
-        }
-
-        var deliv = getDeliveryInfo();
-        if (!appState.neighborhoodInput.trim()) {
-          showToast("Informe o seu bairro.");
-          document.getElementById("inputNeighborhood").focus();
-          return;
-        }
-
-        if (!deliv.valid) {
-          showToast("Entrega indisponível para este bairro.");
-          return;
-        }
-
-        var name = document.getElementById("clientName").value.trim();
-        var addr = document.getElementById("clientAddress").value.trim();
-        var ref = document.getElementById("clientRef").value.trim();
-        var payment = document.getElementById("paymentMethod").value;
-        var change = document.getElementById("clientChange").value.trim();
-        var notes = document.getElementById("clientNotes").value.trim();
-
-        if (!name) {
-          showToast("Informe o seu nome.");
-          document.getElementById("clientName").focus();
-          return;
-        }
-
-        if (!addr) {
-          showToast("Informe rua e número para entrega.");
-          document.getElementById("clientAddress").focus();
-          return;
-        }
-
-        var subtotal = 0;
-        var lines = [];
-        lines.push("*KING VENTURA PIZZARIA DELIVERY*");
-        lines.push("_A realeza da pizza_");
-        lines.push("----------------------------");
-
-        for (var i = 0; i < appState.cart.length; i++) {
-          var item = appState.cart[i];
-          var itemTotal = item.unitPrice * item.qty;
-          subtotal += itemTotal;
-          lines.push("• *" + item.qty + "x " + item.sizeTitle + "* — " + item.flavorLabel);
-          if (item.addonsLabel) {
-            lines.push("  Adicionais: " + item.addonsLabel);
-          }
-          lines.push("  Valor: " + formatMoney(itemTotal));
-        }
-
-        var fee = deliv.valid ? deliv.fee : 0;
-        var total = subtotal + fee;
-
-        lines.push("----------------------------");
-        lines.push("Subtotal: " + formatMoney(subtotal));
-        lines.push("Entrega (" + deliv.label + "): " + (fee === 0 ? "Grátis" : formatMoney(fee)));
-        lines.push("*TOTAL: " + formatMoney(total) + "*");
-        lines.push("----------------------------");
-        lines.push("*Cliente:* " + name);
-        lines.push("*Endereço:* " + addr + " - " + deliv.label);
-        if (ref) lines.push("*Referência:* " + ref);
-        lines.push("*Pagamento:* " + payment);
-        if (payment === "Dinheiro" && change) {
-          lines.push("*Troco:* " + change);
-        }
-        if (notes) {
-          lines.push("*Observações:* " + notes);
-        }
-
-        var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-
-      /* =======================================================================
-         EVENTOS E INICIALIZAÇÃO
-         ======================================================================= */
-      function bindEvents() {
-        document.addEventListener("click", function (e) {
-          var target = e.target;
-
-          if (!target.closest(".autocomplete-wrap")) {
-            var sug = document.getElementById("neighborhoodSuggestions");
-            if (sug) sug.classList.add("hidden");
-          }
-
-          if (target.closest("#btnToggleTheme")) {
-            toggleTheme();
-            return;
-          }
-
-          if (target.closest("#btnScrollCart")) {
-            var sec = document.getElementById("checkoutSection");
-            if (sec) sec.scrollIntoView({ behavior: "smooth" });
-            return;
-          }
-
-          var sizeBox = target.closest("#sizeContainer .select-box");
-          if (sizeBox) {
-            setSize(sizeBox.getAttribute("data-size"));
-            return;
-          }
-
-          var tabBtn = target.closest("#categoryTabs .tab-btn");
-          if (tabBtn) {
-            appState.category = tabBtn.getAttribute("data-cat");
-            renderTabs();
-            renderFlavors();
-            return;
-          }
-
-          var flavorBtn = target.closest("#flavorList .flavor-item");
-          if (flavorBtn) {
-            toggleFlavor(flavorBtn.getAttribute("data-flavor-id"));
-            return;
-          }
-
-          var addonBtn = target.closest("[data-addon-id]");
-          if (addonBtn) {
-            changeAddon(addonBtn.getAttribute("data-addon-id"), addonBtn.getAttribute("data-addon-op"));
-            return;
-          }
-
-          var nbChoice = target.closest("[data-nb-choice]");
-          if (nbChoice) {
-            var chosen = nbChoice.getAttribute("data-nb-choice");
-            var inp = document.getElementById("inputNeighborhood");
-            if (inp) inp.value = chosen;
-            appState.neighborhoodInput = chosen;
-            appState.selectedNeighborhood = findNeighborhood(chosen);
-            document.getElementById("neighborhoodSuggestions").classList.add("hidden");
-            updateDeliveryDisplay();
-            return;
-          }
-
-          if (target.closest("#btnAddPizza")) {
-            addPizzaToCart();
-            return;
-          }
-
-          var cartBtn = target.closest("[data-cart-op]");
-          if (cartBtn) {
-            var idx = parseInt(cartBtn.getAttribute("data-cart-idx"), 10);
-            var op = cartBtn.getAttribute("data-cart-op");
-            if (!isNaN(idx) && appState.cart[idx]) {
-              if (op === "inc") {
-                appState.cart[idx].qty += 1;
-              } else {
-                appState.cart[idx].qty -= 1;
-                if (appState.cart[idx].qty <= 0) {
-                  appState.cart.splice(idx, 1);
-                }
-              }
+          container.querySelectorAll("[data-remove]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = Number(btn.getAttribute("data-remove"));
+              cart = cart.filter((c) => c.id !== id);
               renderCart();
-            }
-            return;
-          }
+            });
+          });
+        }
+        updateTotals();
+      }
 
-          if (target.closest("#btnClearCart")) {
-            appState.cart = [];
-            renderCart();
-            showToast("Pedido limpo.");
-            return;
-          }
+      function updateTotals() {
+        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+        const neighborhoodVal = document.getElementById("neighborhoodInput").value;
+        const deliveryInfo = getDeliveryFeeByNeighborhood(neighborhoodVal);
+        const statusEl = document.getElementById("deliveryStatus");
 
-          if (target.closest("#btnSendWhatsApp")) {
-            sendOrderWhatsApp();
-            return;
-          }
+        if (deliveryInfo.valid) {
+          statusEl.textContent = deliveryInfo.message;
+          statusEl.className = `delivery-status ${deliveryInfo.type}`;
+        } else {
+          statusEl.textContent = "";
+          statusEl.className = "delivery-status";
+        }
+
+        const fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
+        document.getElementById("subtotalText").textContent = formatBRL(subtotal);
+        document.getElementById("deliveryText").textContent =
+          fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee);
+        document.getElementById("grandTotalText").textContent = formatBRL(subtotal + fee);
+      }
+
+      function populateNeighborhoodDatalist() {
+        const uniqueNames = [
+          "Jardim Tarumã",
+          "Vila Piratininga",
+          "Jardim Batistão",
+          "Vila Jacy",
+          "Jardim Carioca",
+          "Coophavila II",
+          "Jardim Aero Rancho",
+          "Parque do Sol",
+          "Jardim Santa Emília",
+          "Vila Nova Campo Grande",
+          "Jardim dos Estados",
+          "Centro",
+          "Tiradentes",
+          "Moreninha",
+          "Nova Lima"
+        ];
+        document.getElementById("neighborhoodList").innerHTML =
+          uniqueNames.map((n) => `<option value="${n}"></option>`).join("");
+      }
+
+      function sendOrderToWhatsapp() {
+        if (cart.length === 0) {
+          setFeedback("checkoutFeedback", "Adicione pelo menos 1 pizza antes de enviar.");
+          return;
+        }
+        setFeedback("checkoutFeedback", "");
+
+        const orderNum = getNextOrderNumber();
+        const timeStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        const name = document.getElementById("customerName").value.trim() || "Cliente";
+        const neighborhood = document.getElementById("neighborhoodInput").value.trim() || "Não informado";
+        const address = document.getElementById("addressInput").value.trim() || "Não informado";
+        const payment = document.getElementById("paymentSelect").value;
+        const changeVal = document.getElementById("changeInput").value.trim();
+        const notes = document.getElementById("notesInput").value.trim();
+
+        const deliveryInfo = getDeliveryFeeByNeighborhood(neighborhood);
+        const kmLabel = deliveryInfo.km !== null ? `${deliveryInfo.km.toFixed(1)} km` : "A conferir";
+        const fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
+        const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+        const total = subtotal + fee;
+
+        const itemsLines = cart
+          .map((item, idx) => {
+            const addonsStr = item.addons.length
+              ? `\n   Adicionais: ${item.addons.map((a) => `${a.qty}x ${a.name}`).join(", ")}`
+              : "";
+            return `${idx + 1}. *${item.sizeLabel}* — ${item.flavorNames} (${formatBRL(item.price)})${addonsStr}`;
+          })
+          .join("\n");
+
+        const lines = [
+          "*KING VENTURA PIZZARIA DELIVERY*",
+          `Pedido *#${orderNum}* | Horário: *${timeStr}*`,
+          `Rota/Distância: *${kmLabel}*`,
+          "-----------------------------",
+          `*Cliente:* ${name}`,
+          `*Bairro:* ${neighborhood}`,
+          `*Endereço:* ${address}`,
+          "-----------------------------",
+          itemsLines,
+          "-----------------------------",
+          `Subtotal: ${formatBRL(subtotal)}`,
+          `Entrega: ${fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee)}`,
+          `*Total: ${formatBRL(total)}*`,
+          `Pagamento: ${payment}${payment === "Dinheiro" && changeVal ? ` (Troco para ${changeVal})` : ""}`
+        ];
+
+        if (notes) lines.push(`Obs.: ${notes}`);
+
+        safeSetStorage("kv_order_seq", String(parseInt(orderNum, 10)));
+        updateOrderBadge();
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        const checkoutFeedback = document.getElementById("checkoutFeedback");
+        if (checkoutFeedback) {
+          checkoutFeedback.innerHTML = `Pedido #${orderNum} preparado para o WhatsApp da pizzaria. <a href="${url}" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: underline;">Abrir WhatsApp</a>`;
+        }
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.getElementById("toggleAddonsBtn").addEventListener("click", () => {
+        setAddonsExpanded(!addonsExpanded);
+      });
+
+      document.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSize = btn.getAttribute("data-size");
+          selectedFlavors = [];
+          setFeedback("builderFeedback", "");
+          renderFlavors();
         });
+      });
 
-        var nbInput = document.getElementById("inputNeighborhood");
-        if (nbInput) {
-          nbInput.addEventListener("input", function () {
-            appState.neighborhoodInput = nbInput.value;
-            appState.selectedNeighborhood = findNeighborhood(nbInput.value);
-            renderSuggestions(nbInput.value);
-            updateDeliveryDisplay();
-          });
+      document.getElementById("addPizzaBtn").addEventListener("click", addCurrentPizzaToCart);
+      document.getElementById("neighborhoodInput").addEventListener("input", updateTotals);
+      document.getElementById("paymentSelect").addEventListener("change", (e) => {
+        document.getElementById("changeGroup").style.display = e.target.value === "Dinheiro" ? "block" : "none";
+      });
+      document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
 
-          nbInput.addEventListener("focus", function () {
-            if (nbInput.value.trim()) {
-              renderSuggestions(nbInput.value);
-            }
-          });
-        }
-
-        var paySelect = document.getElementById("paymentMethod");
-        if (paySelect) {
-          paySelect.addEventListener("change", function () {
-            var showChange = paySelect.value === "Dinheiro";
-            document.getElementById("changeGroup").classList.toggle("hidden", !showChange);
-          });
-        }
-      }
-
-      function init() {
-        loadTheme();
-        bindEvents();
-        renderTabs();
-        renderFlavors();
-        renderAddons();
-        updateBuilder();
-        updateDeliveryDisplay();
-      }
-
-      init();
+      initTheme();
+      populateNeighborhoodDatalist();
+      setAddonsExpanded(false);
+      renderFlavors();
+      renderAddons();
+      renderCart();
+      updateOrderBadge();
     })();
   </script>
 </body>
