@@ -159,6 +159,22 @@
     .drink-info strong { display: block; font-size: 0.92rem; }
     .drink-info span { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
 
+    .combo-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 650px) { .combo-tabs { grid-template-columns: 1fr; } }
+    .combo-tab-btn { text-align: left; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--border); }
+    .combo-tab-btn.active { background: var(--gold-soft); border-color: var(--gold); }
+    .combo-tab-btn strong { display: block; font-size: 0.94rem; }
+    .combo-tab-btn span { font-size: 0.78rem; color: var(--muted); }
+
+    .combo-slot { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .combo-slot-title { font-size: 0.88rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+    .combo-two-selects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .combo-two-selects { grid-template-columns: 1fr; } }
+    .combo-price-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.86rem; }
+    .combo-price-box .old-price { text-decoration: line-through; color: var(--muted); margin-right: 8px; }
+    .combo-price-box .disc-badge { color: #4caf50; font-weight: 800; }
+    html[data-theme="light"] .combo-price-box .disc-badge { color: var(--success); }
+
     .qty-box { display: inline-flex; align-items: center; gap: 6px; }
     .qty-box button { padding: 4px 10px; font-size: 0.9rem; border-radius: 8px; }
     .qty-box span { min-width: 18px; text-align: center; font-weight: 700; font-size: 0.9rem; }
@@ -299,6 +315,38 @@
           </div>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-title"><span>5. Combos (10% OFF)</span></div>
+        <div class="combo-tabs">
+          <button type="button" class="combo-tab-btn active" data-combo="familia">
+            <strong>Combo Família</strong>
+            <span>2 Grandes + Coca 2L</span>
+          </button>
+          <button type="button" class="combo-tab-btn" data-combo="casal">
+            <strong>Combo Casal</strong>
+            <span>1 Grande + 1 Brotinho + Lata</span>
+          </button>
+          <button type="button" class="combo-tab-btn" data-combo="brotinho_duplo">
+            <strong>Brotinho Duplo</strong>
+            <span>2 Brotinhos + Guaraná 1L</span>
+          </button>
+        </div>
+
+        <div id="comboBuilderArea"></div>
+
+        <div class="combo-price-box" id="comboPriceSummary">
+          <span class="old-price" id="comboOriginalPrice">R$ 0,00</span>
+          <span class="disc-badge" id="comboDiscountText">10% OFF (-R$ 0,00)</span>
+        </div>
+
+        <div class="builder-footer">
+          <div class="selected-summary">Valor do combo: <strong id="comboFinalPrice">R$ 0,00</strong></div>
+          <div class="builder-actions">
+            <button type="button" class="btn-primary" id="addComboBtn">Adicionar Combo</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <aside>
@@ -355,6 +403,7 @@
           <div class="totals-row"><span>Valor das pizzas</span><span id="pizzasTotalText">R$ 0,00</span></div>
           <div class="totals-row"><span>Valor dos adicionais</span><span id="addonsTotalText">R$ 0,00</span></div>
           <div class="totals-row"><span>Valor das bebidas</span><span id="drinksTotalText">R$ 0,00</span></div>
+          <div class="totals-row"><span>Combos (10% OFF)</span><span id="combosTotalText">R$ 0,00</span></div>
           <div class="totals-row subtotal-line"><span>Subtotal</span><span id="subtotalText">R$ 0,00</span></div>
           <div class="totals-row"><span>Taxa de entrega</span><span id="deliveryText">R$ 0,00</span></div>
           <div class="totals-row grand"><span>Total</span><span id="grandTotalText">R$ 0,00</span></div>
@@ -373,6 +422,7 @@
       var WHATSAPP_NUMBER = "67991476156";
       var PIX_KEY = "67992149584";
       var MAX_DELIVERY_KM = 6;
+      var COMBO_DISCOUNT_RATE = 0.10;
 
       var MENU_DATA = {
         brotinho: [
@@ -428,6 +478,12 @@
         { id: "guarana_lata", name: "Guaraná Lata 310 ml", price: 6 }
       ];
 
+      var CANS_DATA = [
+        { id: "coca_lata", name: "Coca-Cola Lata 310 ml", price: 6 },
+        { id: "fanta_lata", name: "Fanta Lata 310 ml", price: 6 },
+        { id: "guarana_lata", name: "Guaraná Lata 310 ml", price: 6 }
+      ];
+
       var NEIGHBORHOOD_KM = [
         { label: "Residencial Tarumã", names: ["residencial taruma", "conjunto residencial taruma"], km: 0.4 },
         { label: "Jardim Tarumã", names: ["jardim taruma", "taruma"], km: 0.6 },
@@ -462,6 +518,27 @@
       var drinkQuantities = {};
       var pizzaCart = [];
       var drinkCart = [];
+      var comboCart = [];
+
+      var currentComboType = "familia";
+      var comboState = {
+        familia: {
+          p1f1: "Calabresa",
+          p1f2: "NONE",
+          p2f1: "Frango com Catupiry",
+          p2f2: "NONE"
+        },
+        casal: {
+          gf1: "Calabresa",
+          gf2: "NONE",
+          bf1: "Presunto",
+          canId: "coca_lata"
+        },
+        brotinho_duplo: {
+          b1f1: "Calabresa",
+          b2f1: "Bacon"
+        }
+      };
 
       function normalizeText(str) {
         var out = (str || "").toLowerCase();
@@ -551,6 +628,266 @@
           } catch (err) {}
           document.body.removeChild(temp);
         }
+      }
+
+      function findFlavorByName(sizeKey, name) {
+        var list = MENU_DATA[sizeKey] || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].name === name) return list[i];
+        }
+        return list[0];
+      }
+
+      function buildFlavorSelect(id, sizeKey, selectedName, includeNone) {
+        var sel = document.createElement("select");
+        sel.id = id;
+        var list = MENU_DATA[sizeKey] || [];
+
+        if (includeNone) {
+          var optNone = document.createElement("option");
+          optNone.value = "NONE";
+          optNone.textContent = "Sabor único (inteira)";
+          if (selectedName === "NONE") optNone.selected = true;
+          sel.appendChild(optNone);
+        }
+
+        for (var i = 0; i < list.length; i++) {
+          var opt = document.createElement("option");
+          opt.value = list[i].name;
+          opt.textContent = list[i].name + " (" + list[i].category + " — " + formatBRL(list[i].price) + ")";
+          if (list[i].name === selectedName) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        return sel;
+      }
+
+      function computeGrandePrice(f1Name, f2Name) {
+        var f1 = findFlavorByName("grande", f1Name);
+        if (f2Name && f2Name !== "NONE") {
+          var f2 = findFlavorByName("grande", f2Name);
+          return Math.max(f1.price, f2.price);
+        }
+        return f1.price;
+      }
+
+      function formatGrandeFlavors(f1Name, f2Name) {
+        if (f2Name && f2Name !== "NONE" && f2Name !== f1Name) {
+          return f1Name + " / " + f2Name;
+        }
+        return f1Name;
+      }
+
+      function getCurrentComboCalculation() {
+        var original = 0;
+        var title = "";
+        var details = [];
+
+        if (currentComboType === "familia") {
+          var stF = comboState.familia;
+          var p1 = computeGrandePrice(stF.p1f1, stF.p1f2);
+          var p2 = computeGrandePrice(stF.p2f1, stF.p2f2);
+          var coca = 16;
+          original = p1 + p2 + coca;
+          title = "Combo Família (2 Grandes + Coca-Cola 2L)";
+          details.push("Pizza Grande 1 (35 cm): " + formatGrandeFlavors(stF.p1f1, stF.p1f2) + " (" + formatBRL(p1) + ")");
+          details.push("Pizza Grande 2 (35 cm): " + formatGrandeFlavors(stF.p2f1, stF.p2f2) + " (" + formatBRL(p2) + ")");
+          details.push("Bebida: Coca-Cola 2 Litros (" + formatBRL(coca) + ")");
+        } else if (currentComboType === "casal") {
+          var stC = comboState.casal;
+          var pG = computeGrandePrice(stC.gf1, stC.gf2);
+          var pB = findFlavorByName("brotinho", stC.bf1);
+          var can = CANS_DATA[0];
+          for (var i = 0; i < CANS_DATA.length; i++) {
+            if (CANS_DATA[i].id === stC.canId) {
+              can = CANS_DATA[i];
+              break;
+            }
+          }
+          original = pG + pB.price + can.price;
+          title = "Combo Casal (1 Grande + 1 Brotinho + Lata 310 ml)";
+          details.push("Pizza Grande (35 cm): " + formatGrandeFlavors(stC.gf1, stC.gf2) + " (" + formatBRL(pG) + ")");
+          details.push("Brotinho (25 cm): " + pB.name + " (" + formatBRL(pB.price) + ")");
+          details.push("Bebida: " + can.name + " (" + formatBRL(can.price) + ")");
+        } else {
+          var stD = comboState.brotinho_duplo;
+          var b1 = findFlavorByName("brotinho", stD.b1f1);
+          var b2 = findFlavorByName("brotinho", stD.b2f1);
+          var gua = 10;
+          original = b1.price + b2.price + gua;
+          title = "Combo Brotinho Duplo (2 Brotinhos + Guaraná 1L)";
+          details.push("Brotinho 1 (25 cm): " + b1.name + " (" + formatBRL(b1.price) + ")");
+          details.push("Brotinho 2 (25 cm): " + b2.name + " (" + formatBRL(b2.price) + ")");
+          details.push("Bebida: Guaraná Antarctica 1 Litro (" + formatBRL(gua) + ")");
+        }
+
+        var discountAmount = original * COMBO_DISCOUNT_RATE;
+        var finalPrice = original - discountAmount;
+
+        return {
+          type: currentComboType,
+          title: title,
+          details: details,
+          originalPrice: original,
+          discountAmount: discountAmount,
+          finalPrice: finalPrice
+        };
+      }
+
+      function renderComboBuilder() {
+        var area = document.getElementById("comboBuilderArea");
+        area.innerHTML = "";
+
+        if (currentComboType === "familia") {
+          var stF = comboState.familia;
+
+          var slot1 = document.createElement("div");
+          slot1.className = "combo-slot";
+          var t1 = document.createElement("div");
+          t1.className = "combo-slot-title";
+          t1.textContent = "1ª Pizza Grande (35 cm) — 1 ou 2 sabores";
+          var g1 = document.createElement("div");
+          g1.className = "combo-two-selects";
+          var s1a = buildFlavorSelect("combo_p1f1", "grande", stF.p1f1, false);
+          var s1b = buildFlavorSelect("combo_p1f2", "grande", stF.p1f2, true);
+          s1a.addEventListener("change", function () { stF.p1f1 = s1a.value; updateComboPreview(); });
+          s1b.addEventListener("change", function () { stF.p1f2 = s1b.value; updateComboPreview(); });
+          g1.appendChild(s1a);
+          g1.appendChild(s1b);
+          slot1.appendChild(t1);
+          slot1.appendChild(g1);
+
+          var slot2 = document.createElement("div");
+          slot2.className = "combo-slot";
+          var t2 = document.createElement("div");
+          t2.className = "combo-slot-title";
+          t2.textContent = "2ª Pizza Grande (35 cm) — 1 ou 2 sabores";
+          var g2 = document.createElement("div");
+          g2.className = "combo-two-selects";
+          var s2a = buildFlavorSelect("combo_p2f1", "grande", stF.p2f1, false);
+          var s2b = buildFlavorSelect("combo_p2f2", "grande", stF.p2f2, true);
+          s2a.addEventListener("change", function () { stF.p2f1 = s2a.value; updateComboPreview(); });
+          s2b.addEventListener("change", function () { stF.p2f2 = s2b.value; updateComboPreview(); });
+          g2.appendChild(s2a);
+          g2.appendChild(s2b);
+          slot2.appendChild(t2);
+          slot2.appendChild(g2);
+
+          var slot3 = document.createElement("div");
+          slot3.className = "combo-slot";
+          var t3 = document.createElement("div");
+          t3.className = "combo-slot-title";
+          t3.textContent = "Bebida inclusa: Coca-Cola 2 Litros (R$ 16,00)";
+          slot3.appendChild(t3);
+
+          area.appendChild(slot1);
+          area.appendChild(slot2);
+          area.appendChild(slot3);
+        } else if (currentComboType === "casal") {
+          var stC = comboState.casal;
+
+          var cSlot1 = document.createElement("div");
+          cSlot1.className = "combo-slot";
+          var ct1 = document.createElement("div");
+          ct1.className = "combo-slot-title";
+          ct1.textContent = "Pizza Grande (35 cm) — 1 ou 2 sabores";
+          var cg1 = document.createElement("div");
+          cg1.className = "combo-two-selects";
+          var cs1a = buildFlavorSelect("combo_gf1", "grande", stC.gf1, false);
+          var cs1b = buildFlavorSelect("combo_gf2", "grande", stC.gf2, true);
+          cs1a.addEventListener("change", function () { stC.gf1 = cs1a.value; updateComboPreview(); });
+          cs1b.addEventListener("change", function () { stC.gf2 = cs1b.value; updateComboPreview(); });
+          cg1.appendChild(cs1a);
+          cg1.appendChild(cs1b);
+          cSlot1.appendChild(ct1);
+          cSlot1.appendChild(cg1);
+
+          var cSlot2 = document.createElement("div");
+          cSlot2.className = "combo-slot";
+          var ct2 = document.createElement("div");
+          ct2.className = "combo-slot-title";
+          ct2.textContent = "Brotinho (25 cm) — 1 sabor";
+          var cs2 = buildFlavorSelect("combo_bf1", "brotinho", stC.bf1, false);
+          cs2.addEventListener("change", function () { stC.bf1 = cs2.value; updateComboPreview(); });
+          cSlot2.appendChild(ct2);
+          cSlot2.appendChild(cs2);
+
+          var cSlot3 = document.createElement("div");
+          cSlot3.className = "combo-slot";
+          var ct3 = document.createElement("div");
+          ct3.className = "combo-slot-title";
+          ct3.textContent = "Bebida — Lata 310 ml";
+          var canSel = document.createElement("select");
+          canSel.id = "combo_can";
+          for (var k = 0; k < CANS_DATA.length; k++) {
+            var cOpt = document.createElement("option");
+            cOpt.value = CANS_DATA[k].id;
+            cOpt.textContent = CANS_DATA[k].name + " (" + formatBRL(CANS_DATA[k].price) + ")";
+            if (CANS_DATA[k].id === stC.canId) cOpt.selected = true;
+            canSel.appendChild(cOpt);
+          }
+          canSel.addEventListener("change", function () { stC.canId = canSel.value; updateComboPreview(); });
+          cSlot3.appendChild(ct3);
+          cSlot3.appendChild(canSel);
+
+          area.appendChild(cSlot1);
+          area.appendChild(cSlot2);
+          area.appendChild(cSlot3);
+        } else {
+          var stD = comboState.brotinho_duplo;
+
+          var dSlot1 = document.createElement("div");
+          dSlot1.className = "combo-slot";
+          var dt1 = document.createElement("div");
+          dt1.className = "combo-slot-title";
+          dt1.textContent = "1º Brotinho (25 cm) — 1 sabor";
+          var ds1 = buildFlavorSelect("combo_b1f1", "brotinho", stD.b1f1, false);
+          ds1.addEventListener("change", function () { stD.b1f1 = ds1.value; updateComboPreview(); });
+          dSlot1.appendChild(dt1);
+          dSlot1.appendChild(ds1);
+
+          var dSlot2 = document.createElement("div");
+          dSlot2.className = "combo-slot";
+          var dt2 = document.createElement("div");
+          dt2.className = "combo-slot-title";
+          dt2.textContent = "2º Brotinho (25 cm) — 1 sabor";
+          var ds2 = buildFlavorSelect("combo_b2f1", "brotinho", stD.b2f1, false);
+          ds2.addEventListener("change", function () { stD.b2f1 = ds2.value; updateComboPreview(); });
+          dSlot2.appendChild(dt2);
+          dSlot2.appendChild(ds2);
+
+          var dSlot3 = document.createElement("div");
+          dSlot3.className = "combo-slot";
+          var dt3 = document.createElement("div");
+          dt3.className = "combo-slot-title";
+          dt3.textContent = "Bebida inclusa: Guaraná Antarctica 1 Litro (R$ 10,00)";
+          dSlot3.appendChild(dt3);
+
+          area.appendChild(dSlot1);
+          area.appendChild(dSlot2);
+          area.appendChild(dSlot3);
+        }
+
+        updateComboPreview();
+      }
+
+      function updateComboPreview() {
+        var calc = getCurrentComboCalculation();
+        document.getElementById("comboOriginalPrice").textContent = formatBRL(calc.originalPrice);
+        document.getElementById("comboDiscountText").textContent = "10% OFF (-" + formatBRL(calc.discountAmount) + ")";
+        document.getElementById("comboFinalPrice").textContent = formatBRL(calc.finalPrice);
+      }
+
+      function addCurrentComboToCart() {
+        var calc = getCurrentComboCalculation();
+        comboCart.push({
+          id: Date.now() + Math.random(),
+          title: calc.title,
+          details: calc.details,
+          originalPrice: calc.originalPrice,
+          discountAmount: calc.discountAmount,
+          finalPrice: calc.finalPrice
+        });
+        renderCart();
       }
 
       function renderFlavors() {
@@ -895,7 +1232,7 @@
       function renderCart() {
         var container = document.getElementById("cartContainer");
 
-        if (pizzaCart.length === 0 && drinkCart.length === 0) {
+        if (pizzaCart.length === 0 && drinkCart.length === 0 && comboCart.length === 0) {
           container.innerHTML = '<div class="empty-msg">Nenhum item adicionado ainda.</div>';
         } else {
           container.innerHTML = "";
@@ -986,6 +1323,50 @@
               container.appendChild(div);
             })(drinkCart[j]);
           }
+
+          for (var m = 0; m < comboCart.length; m++) {
+            (function (cb) {
+              var div = document.createElement("div");
+              div.className = "cart-item";
+
+              var left = document.createElement("div");
+              var t1 = document.createElement("div");
+              t1.className = "cart-item-title";
+              t1.textContent = cb.title;
+
+              var t2 = document.createElement("div");
+              t2.className = "cart-item-sub";
+              t2.textContent = cb.details.join(" • ");
+
+              var t3 = document.createElement("div");
+              t3.className = "cart-item-breakdown";
+              t3.textContent = "Soma itens: " + formatBRL(cb.originalPrice) + " | Desconto 10%: -" + formatBRL(cb.discountAmount);
+
+              var t4 = document.createElement("div");
+              t4.className = "cart-item-title";
+              t4.style.color = "var(--gold)";
+              t4.style.marginTop = "4px";
+              t4.textContent = "Subtotal combo: " + formatBRL(cb.finalPrice);
+
+              left.appendChild(t1);
+              left.appendChild(t2);
+              left.appendChild(t3);
+              left.appendChild(t4);
+
+              var remBtn = document.createElement("button");
+              remBtn.type = "button";
+              remBtn.className = "remove-btn";
+              remBtn.textContent = "Remover";
+              remBtn.addEventListener("click", function () {
+                comboCart = comboCart.filter(function (item) { return item.id !== cb.id; });
+                renderCart();
+              });
+
+              div.appendChild(left);
+              div.appendChild(remBtn);
+              container.appendChild(div);
+            })(comboCart[m]);
+          }
         }
         updateTotals();
       }
@@ -994,8 +1375,15 @@
         var pizzasTotal = pizzaCart.reduce(function (sum, item) { return sum + item.basePrice; }, 0);
         var addonsTotal = pizzaCart.reduce(function (sum, item) { return sum + item.addonsPrice; }, 0);
         var drinksTotal = drinkCart.reduce(function (sum, d) { return sum + d.totalPrice; }, 0);
-        var subtotal = pizzasTotal + addonsTotal + drinksTotal;
-        return { pizzasTotal: pizzasTotal, addonsTotal: addonsTotal, drinksTotal: drinksTotal, subtotal: subtotal };
+        var combosTotal = comboCart.reduce(function (sum, cb) { return sum + cb.finalPrice; }, 0);
+        var subtotal = pizzasTotal + addonsTotal + drinksTotal + combosTotal;
+        return {
+          pizzasTotal: pizzasTotal,
+          addonsTotal: addonsTotal,
+          drinksTotal: drinksTotal,
+          combosTotal: combosTotal,
+          subtotal: subtotal
+        };
       }
 
       function updateTotals() {
@@ -1016,6 +1404,7 @@
         document.getElementById("pizzasTotalText").textContent = formatBRL(totals.pizzasTotal);
         document.getElementById("addonsTotalText").textContent = formatBRL(totals.addonsTotal);
         document.getElementById("drinksTotalText").textContent = formatBRL(totals.drinksTotal);
+        document.getElementById("combosTotalText").textContent = formatBRL(totals.combosTotal);
         document.getElementById("subtotalText").textContent = formatBRL(totals.subtotal);
         document.getElementById("deliveryText").textContent = fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee);
         document.getElementById("grandTotalText").textContent = formatBRL(totals.subtotal + fee);
@@ -1032,7 +1421,7 @@
       }
 
       function sendOrderToWhatsapp() {
-        if (pizzaCart.length === 0 && drinkCart.length === 0) return;
+        if (pizzaCart.length === 0 && drinkCart.length === 0 && comboCart.length === 0) return;
 
         var orderNum = getNextOrderNumber();
         var now = new Date();
@@ -1061,9 +1450,15 @@
           return "• " + d.qty + "x *" + d.name + "* (" + formatBRL(d.unitPrice) + " cada = " + formatBRL(d.totalPrice) + ")";
         });
 
+        var comboLines = comboCart.map(function (cb, idx) {
+          var detLines = cb.details.map(function (line) { return "   - " + line; }).join("\n");
+          return (idx + 1) + ". *" + cb.title + "*\n" + detLines + "\n   Soma: " + formatBRL(cb.originalPrice) + " | 10% OFF (-" + formatBRL(cb.discountAmount) + ") = *" + formatBRL(cb.finalPrice) + "*";
+        });
+
         var itemSections = [];
         if (pizzaLines.length !== 0) itemSections.push("*Pizzas:*\n" + pizzaLines.join("\n"));
         if (drinkLines.length !== 0) itemSections.push("*Bebidas:*\n" + drinkLines.join("\n"));
+        if (comboLines.length !== 0) itemSections.push("*Combos (10% OFF):*\n" + comboLines.join("\n"));
 
         var paymentLine = "Pagamento: " + payment;
         if (payment === "PIX") {
@@ -1086,6 +1481,7 @@
           "Valor das pizzas: " + formatBRL(totals.pizzasTotal),
           "Valor dos adicionais: " + formatBRL(totals.addonsTotal),
           "Valor das bebidas: " + formatBRL(totals.drinksTotal),
+          "Combos (10% OFF): " + formatBRL(totals.combosTotal),
           "Subtotal: " + formatBRL(totals.subtotal),
           "Entrega: " + (fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee)),
           "*Total: " + formatBRL(total) + "*",
@@ -1124,12 +1520,27 @@
         })(sizeButtons[s]);
       }
 
+      var comboTabs = document.querySelectorAll(".combo-tab-btn");
+      for (var ct = 0; ct < comboTabs.length; ct++) {
+        (function (tabBtn) {
+          tabBtn.addEventListener("click", function () {
+            for (var m = 0; m < comboTabs.length; m++) {
+              comboTabs[m].classList.remove("active");
+            }
+            tabBtn.classList.add("active");
+            currentComboType = tabBtn.getAttribute("data-combo");
+            renderComboBuilder();
+          });
+        })(comboTabs[ct]);
+      }
+
       document.getElementById("toggleAddonsBtn").addEventListener("click", function () {
         document.getElementById("addonsPanel").classList.toggle("open");
       });
 
       document.getElementById("addPizzaBtn").addEventListener("click", addCurrentPizzaToCart);
       document.getElementById("addDrinksBtn").addEventListener("click", addSelectedDrinksToCart);
+      document.getElementById("addComboBtn").addEventListener("click", addCurrentComboToCart);
       document.getElementById("neighborhoodInput").addEventListener("input", updateTotals);
       document.getElementById("paymentSelect").addEventListener("change", updatePaymentFields);
       document.getElementById("copyPixBtn").addEventListener("click", copyPixKey);
@@ -1141,6 +1552,7 @@
       renderFlavors();
       renderAddons();
       renderDrinks();
+      renderComboBuilder();
       renderCart();
       updateOrderBadge();
     })();
