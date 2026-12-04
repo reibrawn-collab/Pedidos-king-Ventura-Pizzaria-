@@ -15,6 +15,7 @@
       --gold-soft: rgba(212, 175, 55, 0.14);
       --border: rgba(255, 255, 255, 0.09);
       --success: #2e7d32;
+      --danger: #ef5350;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
@@ -28,6 +29,7 @@
       --gold-soft: rgba(184, 139, 20, 0.12);
       --border: rgba(22, 24, 29, 0.11);
       --success: #256d29;
+      --danger: #c62828;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
@@ -204,6 +206,7 @@
     .delivery-status.free { display: block; color: #4caf50; border-color: rgba(76, 175, 80, 0.35); }
     html[data-theme="light"] .delivery-status.free { color: var(--success); }
     .delivery-status.paid { display: block; color: var(--gold); border-color: var(--gold); }
+    .delivery-status.out { display: block; color: var(--danger); border-color: rgba(239, 83, 80, 0.45); }
 
     .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .cart-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 0.88rem; }
@@ -298,7 +301,7 @@
         </div>
 
         <div class="form-group">
-          <label for="neighborhoodInput">Bairro (Campo Grande/MS)</label>
+          <label for="neighborhoodInput">Bairro (até 6 km do Residencial Tarumã)</label>
           <input type="text" id="neighborhoodInput" list="neighborhoodList" placeholder="Digite seu bairro..." autocomplete="off" />
           <datalist id="neighborhoodList"></datalist>
           <div id="deliveryStatus" class="delivery-status"></div>
@@ -354,6 +357,7 @@
     (function () {
       var WHATSAPP_NUMBER = "67991476156";
       var PIX_KEY = "67992149584";
+      var MAX_DELIVERY_KM = 6;
 
       var MENU_DATA = {
         brotinho: [
@@ -410,21 +414,31 @@
       ];
 
       var NEIGHBORHOOD_KM = [
-        { names: ["jardim taruma", "taruma"], km: 0.5 },
-        { names: ["vila jacy"], km: 2.1 },
-        { names: ["jardim batistao"], km: 2.4 },
-        { names: ["jardim carioca"], km: 2.9 },
-        { names: ["coophavila ii", "coophavila 2", "coophavila"], km: 3.0 },
-        { names: ["jardim aero rancho", "aero rancho"], km: 3.6 },
-        { names: ["vila piratininga", "piratininga"], km: 4.5 },
-        { names: ["parque do sol"], km: 4.8 },
-        { names: ["jardim santa emilia", "santa emilia"], km: 5.0 },
-        { names: ["vila nova campo grande", "vila nova"], km: 5.5 },
-        { names: ["jardim dos estados"], km: 6.2 },
-        { names: ["centro"], km: 6.8 },
-        { names: ["tiradentes"], km: 7.5 },
-        { names: ["moreninha", "vila moreninha"], km: 8.4 },
-        { names: ["nova lima"], km: 9.6 }
+        { label: "Residencial Tarumã", names: ["residencial taruma", "conjunto residencial taruma"], km: 0.4 },
+        { label: "Jardim Tarumã", names: ["jardim taruma", "taruma"], km: 0.6 },
+        { label: "Portal das Laranjeiras", names: ["portal das laranjeiras", "laranjeiras"], km: 0.8 },
+        { label: "Jardim Sol Poente", names: ["jardim sol poente", "sol poente"], km: 1.1 },
+        { label: "Jardim Corcovado", names: ["jardim corcovado", "corcovado"], km: 1.2 },
+        { label: "Vila Jandaia", names: ["vila jandaia", "jandaia"], km: 1.3 },
+        { label: "Arapongas", names: ["arapongas"], km: 1.5 },
+        { label: "Coophavila II", names: ["coophavila ii", "coophavila 2", "coophavila"], km: 1.5 },
+        { label: "Jardim Pênfigo", names: ["jardim penfigo", "jardim penfico", "penfigo"], km: 1.8 },
+        { label: "Jardim Ouro Verde", names: ["jardim ouro verde", "ouro verde"], km: 1.9 },
+        { label: "Jardim Vila Kellem", names: ["jardim vila kellem", "vila kellem"], km: 2.1 },
+        { label: "Jardim Ouro Preto", names: ["jardim ouro preto", "ouro preto"], km: 2.2 },
+        { label: "Jardim Batistão", names: ["jardim batistao", "batistao"], km: 2.4 },
+        { label: "Jardim Lageado", names: ["jardim lageado", "lageado"], km: 2.5 },
+        { label: "Caiobá", names: ["caioba", "jardim caioba"], km: 2.7 },
+        { label: "Jardim Carioca", names: ["jardim carioca", "carioca"], km: 2.9 },
+        { label: "Jardim Centenário", names: ["jardim centenario", "residencial jardim centenario", "centenario"], km: 3.1 },
+        { label: "São Jorge da Lagoa", names: ["sao jorge da lagoa", "sao jorge"], km: 3.3 },
+        { label: "Jardim Aero Rancho", names: ["jardim aero rancho", "aero rancho"], km: 3.6 },
+        { label: "Jardim Mato Grosso", names: ["jardim mato grosso", "mato grosso"], km: 3.8 },
+        { label: "Lagoa Park", names: ["lagoa park"], km: 4.1 },
+        { label: "Vila Piratininga", names: ["vila piratininga", "piratininga"], km: 4.5 },
+        { label: "Jardim Nhanhá", names: ["jardim nhanha", "nhanha"], km: 4.9 },
+        { label: "Jardim Guanandi", names: ["jardim guanandi", "guanandi"], km: 5.4 },
+        { label: "Jardim Los Angeles", names: ["jardim los angeles", "los angeles"], km: 5.8 }
       ];
 
       var currentSize = "brotinho";
@@ -798,34 +812,67 @@
 
       function getDeliveryFeeByNeighborhood(rawNeighborhood) {
         var clean = normalizeText(rawNeighborhood);
-        if (!clean) return { valid: false, fee: 0, km: null, message: "", type: "" };
+        if (!clean) return { valid: false, inRange: true, fee: 0, km: null, message: "", type: "" };
 
-        var matchedKm = null;
+        var matchedEntry = null;
         for (var i = 0; i < NEIGHBORHOOD_KM.length; i++) {
           var entry = NEIGHBORHOOD_KM[i];
           for (var j = 0; j < entry.names.length; j++) {
             var alias = entry.names[j];
             if (clean === alias || clean.indexOf(alias) !== -1) {
-              matchedKm = entry.km;
+              matchedEntry = entry;
               break;
             }
           }
-          if (matchedKm !== null) break;
+          if (matchedEntry !== null) break;
         }
 
-        if (matchedKm === null) return { valid: false, fee: 0, km: null, message: "", type: "" };
-        if (matchedKm === 10 || (matchedKm !== null && String(matchedKm).indexOf("1") === 0 && matchedKm > 10)) {
-          return { valid: true, fee: 0, km: matchedKm, message: "Entrega disponível até 10 km a partir do Jardim Tarumã.", type: "paid" };
+        if (matchedEntry === null) {
+          return {
+            valid: false,
+            inRange: false,
+            fee: 0,
+            km: null,
+            message: "Bairro fora da lista de até 6 km do Residencial Tarumã. Consulte disponibilidade no WhatsApp.",
+            type: "out"
+          };
         }
-        if (matchedKm <= 3) {
-          return { valid: true, fee: 0, km: matchedKm, message: "Você ganhou entrega grátis para " + rawNeighborhood.trim() + "!", type: "free" };
+
+        var km = matchedEntry.km;
+        if (km > MAX_DELIVERY_KM) {
+          return {
+            valid: false,
+            inRange: false,
+            fee: 0,
+            km: km,
+            message: "No momento entregamos apenas até 6 km a partir do Residencial Tarumã.",
+            type: "out"
+          };
+        }
+
+        if (km <= 3) {
+          return {
+            valid: true,
+            inRange: true,
+            fee: 0,
+            km: km,
+            message: "Você ganhou entrega grátis para " + matchedEntry.label + "!",
+            type: "free"
+          };
         }
 
         var fee = 5;
-        if (matchedKm > 4) {
-          fee = 5 + Math.ceil(matchedKm - 4);
+        if (km > 4) {
+          fee = 5 + Math.ceil(km - 4);
         }
-        return { valid: true, fee: fee, km: matchedKm, message: "Taxa de entrega para " + rawNeighborhood.trim() + ": " + formatBRL(fee), type: "paid" };
+        return {
+          valid: true,
+          inRange: true,
+          fee: fee,
+          km: km,
+          message: "Taxa de entrega para " + matchedEntry.label + ": " + formatBRL(fee),
+          type: "paid"
+        };
       }
 
       function renderCart() {
@@ -940,7 +987,7 @@
         var deliveryInfo = getDeliveryFeeByNeighborhood(neighborhoodVal);
         var statusEl = document.getElementById("deliveryStatus");
 
-        if (deliveryInfo.valid) {
+        if (deliveryInfo.message !== "") {
           statusEl.textContent = deliveryInfo.message;
           statusEl.className = "delivery-status " + deliveryInfo.type;
         } else {
@@ -958,17 +1005,11 @@
       }
 
       function populateNeighborhoodDatalist() {
-        var uniqueNames = [
-          "Jardim Tarumã", "Vila Jacy", "Jardim Batistão", "Jardim Carioca",
-          "Coophavila II", "Jardim Aero Rancho", "Vila Piratininga", "Parque do Sol",
-          "Jardim Santa Emília", "Vila Nova Campo Grande", "Jardim dos Estados",
-          "Centro", "Tiradentes", "Moreninha", "Nova Lima"
-        ];
         var dl = document.getElementById("neighborhoodList");
         dl.innerHTML = "";
-        for (var i = 0; i < uniqueNames.length; i++) {
+        for (var i = 0; i < NEIGHBORHOOD_KM.length; i++) {
           var opt = document.createElement("option");
-          opt.value = uniqueNames[i];
+          opt.value = NEIGHBORHOOD_KM[i].label;
           dl.appendChild(opt);
         }
       }
