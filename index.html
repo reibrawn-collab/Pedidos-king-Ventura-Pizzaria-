@@ -331,9 +331,9 @@
 
   <script>
     (function () {
-      const WHATSAPP_NUMBER = "67991476156";
+      var WHATSAPP_NUMBER = "67991476156";
 
-      const MENU_DATA = {
+      var MENU_DATA = {
         brotinho: [
           { name: "Muçarela", category: "Clássico", price: 15, ingredients: "massa com borda recheada com catupiry, molho, muçarela, azeitonas e orégano" },
           { name: "Calabresa", category: "Tradicional", price: 20, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, cebola, azeitonas e orégano" },
@@ -366,7 +366,7 @@
         ]
       };
 
-      const ADDONS_DATA = [
+      var ADDONS_DATA = [
         { id: "mucarela", name: "Muçarela", price: 7 },
         { id: "bacon", name: "Bacon", price: 7 },
         { id: "milho", name: "Milho", price: 5 },
@@ -379,7 +379,7 @@
         { id: "presunto", name: "Presunto", price: 5 }
       ];
 
-      const DRINKS_DATA = [
+      var DRINKS_DATA = [
         { id: "coca_2l", name: "Coca-Cola 2 Litros", price: 16 },
         { id: "guarana_1l", name: "Guaraná Antarctica 1 Litro", price: 10 },
         { id: "coca_lata", name: "Coca-Cola Lata 310 ml", price: 6 },
@@ -387,7 +387,7 @@
         { id: "guarana_lata", name: "Guaraná Lata 310 ml", price: 6 }
       ];
 
-      const NEIGHBORHOOD_KM = [
+      var NEIGHBORHOOD_KM = [
         { names: ["jardim taruma", "taruma"], km: 0.5 },
         { names: ["vila jacy"], km: 2.1 },
         { names: ["jardim batistao"], km: 2.4 },
@@ -405,16 +405,16 @@
         { names: ["nova lima"], km: 9.6 }
       ];
 
-      let currentSize = "brotinho";
-      let selectedFlavors = [];
-      let addonQuantities = {};
-      let drinkQuantities = {};
-      let pizzaCart = [];
-      let drinkCart = [];
+      var currentSize = "brotinho";
+      var selectedFlavors = [];
+      var addonQuantities = {};
+      var drinkQuantities = {};
+      var pizzaCart = [];
+      var drinkCart = [];
 
       function normalizeText(str) {
-        let out = (str || "").toLowerCase();
-        const map = {
+        var out = (str || "").toLowerCase();
+        var map = {
           "á": "a", "à": "a", "â": "a", "ã": "a", "ä": "a",
           "é": "e", "è": "e", "ê": "e", "ë": "e",
           "í": "i", "ì": "i", "î": "i", "ï": "i",
@@ -422,8 +422,10 @@
           "ú": "u", "ù": "u", "û": "u", "ü": "u",
           "ç": "c", "ñ": "n"
         };
-        for (const ch in map) {
-          out = out.split(ch).join(map[ch]);
+        for (var ch in map) {
+          if (Object.prototype.hasOwnProperty.call(map, ch)) {
+            out = out.split(ch).join(map[ch]);
+          }
         }
         return out.replace(/\s+/g, " ").trim();
       }
@@ -433,10 +435,10 @@
       }
 
       function getNextOrderNumber() {
-        let saved = 0;
+        var saved = 0;
         try {
           saved = parseInt(localStorage.getItem("kv_order_seq") || "0", 10) || 0;
-        } catch (_) {
+        } catch (err) {
           saved = 0;
         }
         return String(saved + 1).padStart(4, "0");
@@ -450,20 +452,577 @@
         document.documentElement.setAttribute("data-theme", theme);
         try {
           localStorage.setItem("kv_theme", theme);
-        } catch (_) {}
+        } catch (err) {}
         document.getElementById("themeToggle").textContent = theme === "dark" ? "Tema Claro" : "Tema Escuro";
       }
 
       function initTheme() {
-        let saved = "dark";
+        var saved = "dark";
         try {
           saved = localStorage.getItem("kv_theme") || "dark";
-        } catch (_) {
+        } catch (err) {
           saved = "dark";
         }
         applyTheme(saved);
       }
 
       function renderFlavors() {
-        const grid = document.getElementById("flavorGrid");
-        const list =
+        var grid = document.getElementById("flavorGrid");
+        var list = MENU_DATA[currentSize] || [];
+        grid.innerHTML = "";
+
+        for (var i = 0; i < list.length; i++) {
+          (function (item) {
+            var isSelected = selectedFlavors.some(function (f) { return f.name === item.name; });
+            var card = document.createElement("div");
+            card.className = "flavor-item" + (isSelected ? " selected" : "");
+
+            var topWrap = document.createElement("div");
+            var tag = document.createElement("div");
+            tag.className = "flavor-tag";
+            tag.textContent = item.category;
+
+            var topRow = document.createElement("div");
+            topRow.className = "flavor-top";
+
+            var nameEl = document.createElement("div");
+            nameEl.className = "flavor-name";
+            nameEl.textContent = item.name;
+
+            var priceEl = document.createElement("div");
+            priceEl.className = "flavor-price";
+            priceEl.textContent = formatBRL(item.price);
+
+            topRow.appendChild(nameEl);
+            topRow.appendChild(priceEl);
+            topWrap.appendChild(tag);
+            topWrap.appendChild(topRow);
+
+            var descEl = document.createElement("div");
+            descEl.className = "flavor-desc";
+            descEl.textContent = item.ingredients;
+
+            card.appendChild(topWrap);
+            card.appendChild(descEl);
+            card.addEventListener("click", function () { toggleFlavor(item); });
+            grid.appendChild(card);
+          })(list[i]);
+        }
+
+        updateFlavorCounter();
+        updateBuilderTotal();
+      }
+
+      function toggleFlavor(item) {
+        var idx = -1;
+        for (var i = 0; i < selectedFlavors.length; i++) {
+          if (selectedFlavors[i].name === item.name) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx !== -1) {
+          selectedFlavors.splice(idx, 1);
+        } else if (currentSize === "brotinho") {
+          selectedFlavors = [item];
+        } else {
+          if (selectedFlavors.length === 2) {
+            selectedFlavors.shift();
+          }
+          selectedFlavors.push(item);
+        }
+        renderFlavors();
+      }
+
+      function updateFlavorCounter() {
+        var max = currentSize === "brotinho" ? 1 : 2;
+        var plural = max === 2 ? "s" : "";
+        document.getElementById("flavorCounter").textContent = selectedFlavors.length + " / " + max + " selecionado" + plural;
+      }
+
+      function renderAddons() {
+        var grid = document.getElementById("addonsGrid");
+        grid.innerHTML = "";
+
+        for (var i = 0; i < ADDONS_DATA.length; i++) {
+          (function (addon) {
+            var qty = addonQuantities[addon.id] || 0;
+            var row = document.createElement("div");
+            row.className = "addon-row";
+
+            var info = document.createElement("div");
+            info.className = "addon-info";
+            var strong = document.createElement("strong");
+            strong.textContent = addon.name;
+            var span = document.createElement("span");
+            span.textContent = "+ " + formatBRL(addon.price);
+            info.appendChild(strong);
+            info.appendChild(span);
+
+            var box = document.createElement("div");
+            box.className = "qty-box";
+
+            var decBtn = document.createElement("button");
+            decBtn.type = "button";
+            decBtn.textContent = "-";
+            decBtn.addEventListener("click", function () {
+              var cur = addonQuantities[addon.id] || 0;
+              addonQuantities[addon.id] = cur === 0 ? 0 : cur - 1;
+              renderAddons();
+              updateBuilderTotal();
+            });
+
+            var qtySpan = document.createElement("span");
+            qtySpan.textContent = String(qty);
+
+            var incBtn = document.createElement("button");
+            incBtn.type = "button";
+            incBtn.textContent = "+";
+            incBtn.addEventListener("click", function () {
+              addonQuantities[addon.id] = (addonQuantities[addon.id] || 0) + 1;
+              renderAddons();
+              updateBuilderTotal();
+            });
+
+            box.appendChild(decBtn);
+            box.appendChild(qtySpan);
+            box.appendChild(incBtn);
+
+            row.appendChild(info);
+            row.appendChild(box);
+            grid.appendChild(row);
+          })(ADDONS_DATA[i]);
+        }
+      }
+
+      function renderDrinks() {
+        var grid = document.getElementById("drinksGrid");
+        grid.innerHTML = "";
+
+        for (var i = 0; i < DRINKS_DATA.length; i++) {
+          (function (drink) {
+            var qty = drinkQuantities[drink.id] || 0;
+            var row = document.createElement("div");
+            row.className = "drink-row";
+
+            var info = document.createElement("div");
+            info.className = "drink-info";
+            var strong = document.createElement("strong");
+            strong.textContent = drink.name;
+            var span = document.createElement("span");
+            span.textContent = formatBRL(drink.price);
+            info.appendChild(strong);
+            info.appendChild(span);
+
+            var box = document.createElement("div");
+            box.className = "qty-box";
+
+            var decBtn = document.createElement("button");
+            decBtn.type = "button";
+            decBtn.textContent = "-";
+            decBtn.addEventListener("click", function () {
+              var cur = drinkQuantities[drink.id] || 0;
+              drinkQuantities[drink.id] = cur === 0 ? 0 : cur - 1;
+              renderDrinks();
+              updateDrinksBuilderTotal();
+            });
+
+            var qtySpan = document.createElement("span");
+            qtySpan.textContent = String(qty);
+
+            var incBtn = document.createElement("button");
+            incBtn.type = "button";
+            incBtn.textContent = "+";
+            incBtn.addEventListener("click", function () {
+              drinkQuantities[drink.id] = (drinkQuantities[drink.id] || 0) + 1;
+              renderDrinks();
+              updateDrinksBuilderTotal();
+            });
+
+            box.appendChild(decBtn);
+            box.appendChild(qtySpan);
+            box.appendChild(incBtn);
+
+            row.appendChild(info);
+            row.appendChild(box);
+            grid.appendChild(row);
+          })(DRINKS_DATA[i]);
+        }
+
+        updateDrinksBuilderTotal();
+      }
+
+      function getPizzaPriceParts() {
+        if (selectedFlavors.length === 0) return { basePrice: 0, addonsPrice: 0, totalPrice: 0 };
+        var basePrice = Math.max.apply(null, selectedFlavors.map(function (f) { return f.price; }));
+        var addonsPrice = ADDONS_DATA.reduce(function (sum, addon) {
+          return sum + (addonQuantities[addon.id] || 0) * addon.price;
+        }, 0);
+        return { basePrice: basePrice, addonsPrice: addonsPrice, totalPrice: basePrice + addonsPrice };
+      }
+
+      function updateBuilderTotal() {
+        document.getElementById("builderTotal").textContent = formatBRL(getPizzaPriceParts().totalPrice);
+      }
+
+      function getPendingDrinksTotal() {
+        return DRINKS_DATA.reduce(function (sum, d) {
+          return sum + (drinkQuantities[d.id] || 0) * d.price;
+        }, 0);
+      }
+
+      function updateDrinksBuilderTotal() {
+        document.getElementById("drinksBuilderTotal").textContent = formatBRL(getPendingDrinksTotal());
+      }
+
+      function addCurrentPizzaToCart() {
+        if (selectedFlavors.length === 0) return;
+
+        var sizeLabel = currentSize === "brotinho" ? "Brotinho (25 cm)" : "Grande (35 cm)";
+        var flavorNames = selectedFlavors.map(function (f) { return f.name; }).join(" / ");
+        var chosenAddons = ADDONS_DATA
+          .filter(function (a) { return (addonQuantities[a.id] || 0) !== 0; })
+          .map(function (a) {
+            return { name: a.name, qty: addonQuantities[a.id], price: a.price, subtotal: addonQuantities[a.id] * a.price };
+          });
+
+        var parts = getPizzaPriceParts();
+
+        pizzaCart.push({
+          id: Date.now() + Math.random(),
+          sizeLabel: sizeLabel,
+          flavorNames: flavorNames,
+          addons: chosenAddons,
+          basePrice: parts.basePrice,
+          addonsPrice: parts.addonsPrice,
+          totalPrice: parts.totalPrice
+        });
+
+        selectedFlavors = [];
+        addonQuantities = {};
+        document.getElementById("addonsPanel").classList.remove("open");
+        renderFlavors();
+        renderAddons();
+        renderCart();
+      }
+
+      function addSelectedDrinksToCart() {
+        var chosen = DRINKS_DATA.filter(function (d) { return (drinkQuantities[d.id] || 0) !== 0; });
+        if (chosen.length === 0) return;
+
+        for (var i = 0; i < chosen.length; i++) {
+          var d = chosen[i];
+          var qtyToAdd = drinkQuantities[d.id];
+          var existing = null;
+          for (var j = 0; j < drinkCart.length; j++) {
+            if (drinkCart[j].drinkId === d.id) {
+              existing = drinkCart[j];
+              break;
+            }
+          }
+          if (existing) {
+            existing.qty += qtyToAdd;
+            existing.totalPrice = existing.qty * existing.unitPrice;
+          } else {
+            drinkCart.push({
+              id: Date.now() + Math.random(),
+              drinkId: d.id,
+              name: d.name,
+              qty: qtyToAdd,
+              unitPrice: d.price,
+              totalPrice: qtyToAdd * d.price
+            });
+          }
+        }
+
+        drinkQuantities = {};
+        renderDrinks();
+        renderCart();
+      }
+
+      function getDeliveryFeeByNeighborhood(rawNeighborhood) {
+        var clean = normalizeText(rawNeighborhood);
+        if (!clean) return { valid: false, fee: 0, km: null, message: "", type: "" };
+
+        var matchedKm = null;
+        for (var i = 0; i < NEIGHBORHOOD_KM.length; i++) {
+          var entry = NEIGHBORHOOD_KM[i];
+          for (var j = 0; j < entry.names.length; j++) {
+            var alias = entry.names[j];
+            if (clean === alias || clean.indexOf(alias) !== -1) {
+              matchedKm = entry.km;
+              break;
+            }
+          }
+          if (matchedKm !== null) break;
+        }
+
+        if (matchedKm === null) return { valid: false, fee: 0, km: null, message: "", type: "" };
+        if (matchedKm === 10 || (matchedKm !== null && String(matchedKm).indexOf("1") === 0 && matchedKm > 10)) {
+          return { valid: true, fee: 0, km: matchedKm, message: "Entrega disponível até 10 km a partir do Jardim Tarumã.", type: "paid" };
+        }
+        if (matchedKm <= 3) {
+          return { valid: true, fee: 0, km: matchedKm, message: "Você ganhou entrega grátis para " + rawNeighborhood.trim() + "!", type: "free" };
+        }
+
+        var fee = 5;
+        if (matchedKm > 4) {
+          fee = 5 + Math.ceil(matchedKm - 4);
+        }
+        return { valid: true, fee: fee, km: matchedKm, message: "Taxa de entrega para " + rawNeighborhood.trim() + ": " + formatBRL(fee), type: "paid" };
+      }
+
+      function renderCart() {
+        var container = document.getElementById("cartContainer");
+
+        if (pizzaCart.length === 0 && drinkCart.length === 0) {
+          container.innerHTML = '<div class="empty-msg">Nenhum item adicionado ainda.</div>';
+        } else {
+          container.innerHTML = "";
+
+          for (var i = 0; i < pizzaCart.length; i++) {
+            (function (item) {
+              var addonsText = item.addons.length !== 0
+                ? "Adicionais: " + item.addons.map(function (a) { return a.qty + "x " + a.name + " (" + formatBRL(a.subtotal) + ")"; }).join(", ")
+                : "Sem adicionais";
+
+              var div = document.createElement("div");
+              div.className = "cart-item";
+
+              var left = document.createElement("div");
+              var t1 = document.createElement("div");
+              t1.className = "cart-item-title";
+              t1.textContent = item.sizeLabel + " — " + item.flavorNames;
+
+              var t2 = document.createElement("div");
+              t2.className = "cart-item-sub";
+              t2.textContent = addonsText;
+
+              var t3 = document.createElement("div");
+              t3.className = "cart-item-breakdown";
+              t3.textContent = "Pizza: " + formatBRL(item.basePrice) + " | Adicionais: " + formatBRL(item.addonsPrice);
+
+              var t4 = document.createElement("div");
+              t4.className = "cart-item-title";
+              t4.style.color = "var(--gold)";
+              t4.style.marginTop = "4px";
+              t4.textContent = "Subtotal item: " + formatBRL(item.totalPrice);
+
+              left.appendChild(t1);
+              left.appendChild(t2);
+              left.appendChild(t3);
+              left.appendChild(t4);
+
+              var remBtn = document.createElement("button");
+              remBtn.type = "button";
+              remBtn.className = "remove-btn";
+              remBtn.textContent = "Remover";
+              remBtn.addEventListener("click", function () {
+                pizzaCart = pizzaCart.filter(function (c) { return c.id !== item.id; });
+                renderCart();
+              });
+
+              div.appendChild(left);
+              div.appendChild(remBtn);
+              container.appendChild(div);
+            })(pizzaCart[i]);
+          }
+
+          for (var j = 0; j < drinkCart.length; j++) {
+            (function (d) {
+              var div = document.createElement("div");
+              div.className = "cart-item";
+
+              var left = document.createElement("div");
+              var t1 = document.createElement("div");
+              t1.className = "cart-item-title";
+              t1.textContent = "Bebida — " + d.qty + "x " + d.name;
+
+              var t2 = document.createElement("div");
+              t2.className = "cart-item-sub";
+              t2.textContent = "Unitário: " + formatBRL(d.unitPrice);
+
+              var t3 = document.createElement("div");
+              t3.className = "cart-item-title";
+              t3.style.color = "var(--gold)";
+              t3.style.marginTop = "4px";
+              t3.textContent = "Subtotal bebida: " + formatBRL(d.totalPrice);
+
+              left.appendChild(t1);
+              left.appendChild(t2);
+              left.appendChild(t3);
+
+              var remBtn = document.createElement("button");
+              remBtn.type = "button";
+              remBtn.className = "remove-btn";
+              remBtn.textContent = "Remover";
+              remBtn.addEventListener("click", function () {
+                drinkCart = drinkCart.filter(function (item) { return item.id !== d.id; });
+                renderCart();
+              });
+
+              div.appendChild(left);
+              div.appendChild(remBtn);
+              container.appendChild(div);
+            })(drinkCart[j]);
+          }
+        }
+        updateTotals();
+      }
+
+      function getCartBreakdown() {
+        var pizzasTotal = pizzaCart.reduce(function (sum, item) { return sum + item.basePrice; }, 0);
+        var addonsTotal = pizzaCart.reduce(function (sum, item) { return sum + item.addonsPrice; }, 0);
+        var drinksTotal = drinkCart.reduce(function (sum, d) { return sum + d.totalPrice; }, 0);
+        var subtotal = pizzasTotal + addonsTotal + drinksTotal;
+        return { pizzasTotal: pizzasTotal, addonsTotal: addonsTotal, drinksTotal: drinksTotal, subtotal: subtotal };
+      }
+
+      function updateTotals() {
+        var totals = getCartBreakdown();
+        var neighborhoodVal = document.getElementById("neighborhoodInput").value;
+        var deliveryInfo = getDeliveryFeeByNeighborhood(neighborhoodVal);
+        var statusEl = document.getElementById("deliveryStatus");
+
+        if (deliveryInfo.valid) {
+          statusEl.textContent = deliveryInfo.message;
+          statusEl.className = "delivery-status " + deliveryInfo.type;
+        } else {
+          statusEl.textContent = "";
+          statusEl.className = "delivery-status";
+        }
+
+        var fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
+        document.getElementById("pizzasTotalText").textContent = formatBRL(totals.pizzasTotal);
+        document.getElementById("addonsTotalText").textContent = formatBRL(totals.addonsTotal);
+        document.getElementById("drinksTotalText").textContent = formatBRL(totals.drinksTotal);
+        document.getElementById("subtotalText").textContent = formatBRL(totals.subtotal);
+        document.getElementById("deliveryText").textContent = fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee);
+        document.getElementById("grandTotalText").textContent = formatBRL(totals.subtotal + fee);
+      }
+
+      function populateNeighborhoodDatalist() {
+        var uniqueNames = [
+          "Jardim Tarumã", "Vila Jacy", "Jardim Batistão", "Jardim Carioca",
+          "Coophavila II", "Jardim Aero Rancho", "Vila Piratininga", "Parque do Sol",
+          "Jardim Santa Emília", "Vila Nova Campo Grande", "Jardim dos Estados",
+          "Centro", "Tiradentes", "Moreninha", "Nova Lima"
+        ];
+        var dl = document.getElementById("neighborhoodList");
+        dl.innerHTML = "";
+        for (var i = 0; i < uniqueNames.length; i++) {
+          var opt = document.createElement("option");
+          opt.value = uniqueNames[i];
+          dl.appendChild(opt);
+        }
+      }
+
+      function sendOrderToWhatsapp() {
+        if (pizzaCart.length === 0 && drinkCart.length === 0) return;
+
+        var orderNum = getNextOrderNumber();
+        var now = new Date();
+        var timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        var name = document.getElementById("customerName").value.trim() || "Cliente";
+        var neighborhood = document.getElementById("neighborhoodInput").value.trim() || "Não informado";
+        var address = document.getElementById("addressInput").value.trim() || "Não informado";
+        var payment = document.getElementById("paymentSelect").value;
+        var changeVal = document.getElementById("changeInput").value.trim();
+        var notes = document.getElementById("notesInput").value.trim();
+
+        var deliveryInfo = getDeliveryFeeByNeighborhood(neighborhood);
+        var kmLabel = deliveryInfo.km !== null ? deliveryInfo.km.toFixed(1) + " km" : "A conferir";
+        var fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
+        var totals = getCartBreakdown();
+        var total = totals.subtotal + fee;
+
+        var pizzaLines = pizzaCart.map(function (item, idx) {
+          var addonsStr = item.addons.length !== 0
+            ? "\n   Adicionais (" + formatBRL(item.addonsPrice) + "): " + item.addons.map(function (a) { return a.qty + "x " + a.name; }).join(", ")
+            : "";
+          return (idx + 1) + ". *" + item.sizeLabel + "* — " + item.flavorNames + " | Pizza: " + formatBRL(item.basePrice) + addonsStr;
+        });
+
+        var drinkLines = drinkCart.map(function (d) {
+          return "• " + d.qty + "x *" + d.name + "* (" + formatBRL(d.unitPrice) + " cada = " + formatBRL(d.totalPrice) + ")";
+        });
+
+        var itemSections = [];
+        if (pizzaLines.length !== 0) itemSections.push("*Pizzas:*\n" + pizzaLines.join("\n"));
+        if (drinkLines.length !== 0) itemSections.push("*Bebidas:*\n" + drinkLines.join("\n"));
+
+        var lines = [
+          "*KING VENTURA PIZZARIA DELIVERY*",
+          "Pedido *#" + orderNum + "* | Horário: *" + timeStr + "*",
+          "Rota/Distância: *" + kmLabel + "*",
+          "-----------------------------",
+          "*Cliente:* " + name,
+          "*Bairro:* " + neighborhood,
+          "*Endereço:* " + address,
+          "-----------------------------",
+          itemSections.join("\n\n"),
+          "-----------------------------",
+          "Valor das pizzas: " + formatBRL(totals.pizzasTotal),
+          "Valor dos adicionais: " + formatBRL(totals.addonsTotal),
+          "Valor das bebidas: " + formatBRL(totals.drinksTotal),
+          "Subtotal: " + formatBRL(totals.subtotal),
+          "Entrega: " + (fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee)),
+          "*Total: " + formatBRL(total) + "*",
+          "Pagamento: " + payment + (payment === "Dinheiro" && changeVal ? " (Troco para " + changeVal + ")" : "")
+        ];
+
+        if (notes) lines.push("Obs.: " + notes);
+
+        try {
+          localStorage.setItem("kv_order_seq", String(parseInt(orderNum, 10)));
+        } catch (err) {}
+        updateOrderBadge();
+
+        var url = "https://wa.me/55" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+        var opened = window.open(url, "_blank", "noopener,noreferrer");
+        if (!opened) window.location.assign(url);
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      var sizeButtons = document.querySelectorAll(".size-btn");
+      for (var s = 0; s < sizeButtons.length; s++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            for (var k = 0; k < sizeButtons.length; k++) {
+              sizeButtons[k].classList.remove("active");
+            }
+            btn.classList.add("active");
+            currentSize = btn.getAttribute("data-size");
+            selectedFlavors = [];
+            renderFlavors();
+          });
+        })(sizeButtons[s]);
+      }
+
+      document.getElementById("toggleAddonsBtn").addEventListener("click", function () {
+        document.getElementById("addonsPanel").classList.toggle("open");
+      });
+
+      document.getElementById("addPizzaBtn").addEventListener("click", addCurrentPizzaToCart);
+      document.getElementById("addDrinksBtn").addEventListener("click", addSelectedDrinksToCart);
+      document.getElementById("neighborhoodInput").addEventListener("input", updateTotals);
+      document.getElementById("paymentSelect").addEventListener("change", function (e) {
+        document.getElementById("changeGroup").style.display = e.target.value === "Dinheiro" ? "block" : "none";
+      });
+      document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
+
+      initTheme();
+      populateNeighborhoodDatalist();
+      renderFlavors();
+      renderAddons();
+      renderDrinks();
+      renderCart();
+      updateOrderBadge();
+    })();
+  </script>
+</body>
+</html>
