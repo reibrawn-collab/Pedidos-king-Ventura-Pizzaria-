@@ -187,6 +187,19 @@
       font-size: 0.92rem;
     }
 
+    .pix-box {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+    }
+    .pix-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .pix-key-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+    .pix-key-value { font-size: 1rem; font-weight: 800; color: var(--gold); }
+    .pix-copy-btn { padding: 6px 12px; font-size: 0.82rem; background: var(--gold); color: #111318; border-color: var(--gold); }
+    .pix-hint { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
     .delivery-status { margin-top: 8px; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); display: none; }
     .delivery-status.free { display: block; color: #4caf50; border-color: rgba(76, 175, 80, 0.35); }
     html[data-theme="light"] .delivery-status.free { color: var(--success); }
@@ -303,6 +316,14 @@
             <option value="Cartão">Cartão</option>
             <option value="Dinheiro">Dinheiro</option>
           </select>
+          <div id="pixInfoBox" class="pix-box">
+            <div class="pix-label">Chave PIX para pagamento</div>
+            <div class="pix-key-row">
+              <span class="pix-key-value" id="pixKeyText">67992149584</span>
+              <button type="button" class="pix-copy-btn" id="copyPixBtn">Copiar Chave PIX</button>
+            </div>
+            <div class="pix-hint">Copie a chave acima e envie o comprovante no WhatsApp junto com o pedido.</div>
+          </div>
         </div>
 
         <div class="form-group" id="changeGroup" style="display: none;">
@@ -332,6 +353,7 @@
   <script>
     (function () {
       var WHATSAPP_NUMBER = "67991476156";
+      var PIX_KEY = "67992149584";
 
       var MENU_DATA = {
         brotinho: [
@@ -464,6 +486,40 @@
           saved = "dark";
         }
         applyTheme(saved);
+      }
+
+      function updatePaymentFields() {
+        var method = document.getElementById("paymentSelect").value;
+        document.getElementById("pixInfoBox").style.display = method === "PIX" ? "block" : "none";
+        document.getElementById("changeGroup").style.display = method === "Dinheiro" ? "block" : "none";
+      }
+
+      function copyPixKey() {
+        var btn = document.getElementById("copyPixBtn");
+        function showCopied() {
+          btn.textContent = "Chave copiada!";
+          setTimeout(function () {
+            btn.textContent = "Copiar Chave PIX";
+          }, 2000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PIX_KEY).then(showCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          var temp = document.createElement("textarea");
+          temp.value = PIX_KEY;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand("copy");
+            showCopied();
+          } catch (err) {}
+          document.body.removeChild(temp);
+        }
       }
 
       function renderFlavors() {
@@ -951,6 +1007,13 @@
         if (pizzaLines.length !== 0) itemSections.push("*Pizzas:*\n" + pizzaLines.join("\n"));
         if (drinkLines.length !== 0) itemSections.push("*Bebidas:*\n" + drinkLines.join("\n"));
 
+        var paymentLine = "Pagamento: " + payment;
+        if (payment === "PIX") {
+          paymentLine += " (Chave: " + PIX_KEY + ")";
+        } else if (payment === "Dinheiro" && changeVal) {
+          paymentLine += " (Troco para " + changeVal + ")";
+        }
+
         var lines = [
           "*KING VENTURA PIZZARIA DELIVERY*",
           "Pedido *#" + orderNum + "* | Horário: *" + timeStr + "*",
@@ -968,7 +1031,7 @@
           "Subtotal: " + formatBRL(totals.subtotal),
           "Entrega: " + (fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee)),
           "*Total: " + formatBRL(total) + "*",
-          "Pagamento: " + payment + (payment === "Dinheiro" && changeVal ? " (Troco para " + changeVal + ")" : "")
+          paymentLine
         ];
 
         if (notes) lines.push("Obs.: " + notes);
@@ -1010,12 +1073,12 @@
       document.getElementById("addPizzaBtn").addEventListener("click", addCurrentPizzaToCart);
       document.getElementById("addDrinksBtn").addEventListener("click", addSelectedDrinksToCart);
       document.getElementById("neighborhoodInput").addEventListener("input", updateTotals);
-      document.getElementById("paymentSelect").addEventListener("change", function (e) {
-        document.getElementById("changeGroup").style.display = e.target.value === "Dinheiro" ? "block" : "none";
-      });
+      document.getElementById("paymentSelect").addEventListener("change", updatePaymentFields);
+      document.getElementById("copyPixBtn").addEventListener("click", copyPixKey);
       document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
 
       initTheme();
+      updatePaymentFields();
       populateNeighborhoodDatalist();
       renderFlavors();
       renderAddons();
