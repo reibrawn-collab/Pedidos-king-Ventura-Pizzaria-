@@ -68,7 +68,7 @@
       gap: 12px;
     }
 
-    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; user-select: none; }
     .brand p { font-size: 0.85rem; color: var(--muted); }
 
     button {
@@ -90,9 +90,92 @@
     .btn-primary { background: var(--gold); color: #111318; border-color: var(--gold); font-weight: 700; }
     .btn-whatsapp { background: #1ea952; color: #ffffff; border-color: #1ea952; width: 100%; padding: 12px 16px; font-size: 0.98rem; font-weight: 700; }
 
+    .promo-wrap {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 18px;
+      display: none;
+    }
+
+    .promo-wrap.visible { display: block; }
+
+    .promo-spotlight {
+      background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #111318;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .promo-title { font-size: 1.18rem; font-weight: 800; color: var(--gold); }
+    .promo-desc { font-size: 0.88rem; color: var(--text); margin-top: 2px; }
+
+    .promo-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .promo-price { font-size: 1.4rem; font-weight: 900; color: var(--gold); }
+
+    .admin-panel {
+      display: none;
+      max-width: 1120px;
+      margin: 14px auto 0;
+      padding: 0 18px;
+    }
+    .admin-panel.open { display: block; }
+    .admin-card {
+      background: var(--surface);
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .admin-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .admin-header strong { font-size: 0.96rem; color: var(--gold); }
+    .admin-header span { font-size: 0.8rem; color: var(--muted); }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-card.today { border-color: var(--gold); }
+    .day-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .day-name { font-weight: 800; font-size: 0.9rem; }
+    .today-tag { font-size: 0.7rem; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); padding: 1px 7px; border-radius: 999px; font-weight: 700; }
+
+    .day-toggle-row { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text); }
+    .day-toggle-row input[type="checkbox"] { width: auto; cursor: pointer; accent-color: var(--gold); }
+
     main {
       max-width: 1120px;
-      margin: 22px auto 48px;
+      margin: 18px auto 48px;
       padding: 0 18px;
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -258,7 +341,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>King Ventura Pizzaria Delivery</h1>
+        <h1 id="brandTitle">King Ventura Pizzaria Delivery</h1>
         <p>A realeza da pizza • @kingventura_pizzaria</p>
       </div>
       <div class="header-actions">
@@ -266,6 +349,22 @@
       </div>
     </div>
   </header>
+
+  <!-- BANNER EM DESTAQUE: SÓ APARECE PARA O CLIENTE SE O DIA ESTIVER ATIVO -->
+  <div class="promo-wrap" id="promoWrap">
+    <div class="promo-spotlight" id="promoSpotlight"></div>
+  </div>
+
+  <!-- PAINEL RESTRITO DO PROPRIETÁRIO (ACESSO OCULTO) -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-card">
+      <div class="admin-header">
+        <strong>Painel Interno — Agenda da Promoção do Dia (R$ 35,00)</strong>
+        <button type="button" id="closeAdminBtn" style="padding: 5px 10px; font-size: 0.8rem;">Fechar Painel</button>
+      </div>
+      <div class="days-grid" id="daysConfigGrid"></div>
+    </div>
+  </div>
 
   <main>
     <section>
@@ -423,6 +522,30 @@
       var PIX_KEY = "67992149584";
       var MAX_DELIVERY_KM = 6;
       var COMBO_DISCOUNT_RATE = 0.10;
+      var DAILY_PROMO_PRICE = 35;
+      var ADMIN_PIN = "6156";
+
+      // =========================================================================
+      // CONFIGURAÇÃO DA PROMOÇÃO DO DIA (R$ 35,00 — PIZZA GRANDE 35 CM)
+      // Edite aqui os dias em que você abre e o sabor promocional de cada dia:
+      // Sabores válidos: "mucarela" | "calabresa" | "meio_a_meio"
+      // ativo: true (mostra o banner em destaque) | false (oculta totalmente)
+      // =========================================================================
+      var AGENDA_PROMOCAO_SEMANAL = {
+        0: { dia: "Domingo",       ativo: true,  sabor: "meio_a_meio" },
+        1: { dia: "Segunda-feira", ativo: false, sabor: "mucarela" },
+        2: { dia: "Terça-feira",   ativo: true,  sabor: "mucarela" },
+        3: { dia: "Quarta-feira",  ativo: false, sabor: "calabresa" },
+        4: { dia: "Quinta-feira",  ativo: true,  sabor: "calabresa" },
+        5: { dia: "Sexta-feira",   ativo: true,  sabor: "meio_a_meio" },
+        6: { dia: "Sábado",        ativo: true,  sabor: "calabresa" }
+      };
+
+      var PROMO_FLAVOR_OPTIONS = [
+        { id: "mucarela", label: "Muçarela", detail: "Pizza Grande (35 cm) — Muçarela • Massa com borda recheada com catupiry" },
+        { id: "calabresa", label: "Calabresa", detail: "Pizza Grande (35 cm) — Calabresa • Massa com borda recheada com catupiry" },
+        { id: "meio_a_meio", label: "Meio a Meio (Muçarela / Calabresa)", detail: "Pizza Grande (35 cm) — 1/2 Muçarela e 1/2 Calabresa • Massa com borda recheada com catupiry" }
+      ];
 
       var MENU_DATA = {
         brotinho: [
@@ -512,6 +635,10 @@
         { label: "Jardim Los Angeles", names: ["jardim los angeles", "los angeles"], km: 5.8 }
       ];
 
+      var weeklyPromoConfig = loadWeeklyPromoConfig();
+      var titleTapCount = 0;
+      var titleTapTimer = null;
+
       var currentSize = "brotinho";
       var selectedFlavors = [];
       var addonQuantities = {};
@@ -539,6 +666,201 @@
           b2f1: "Bacon"
         }
       };
+
+      function loadWeeklyPromoConfig() {
+        var copy = {};
+        for (var k in AGENDA_PROMOCAO_SEMANAL) {
+          if (Object.prototype.hasOwnProperty.call(AGENDA_PROMOCAO_SEMANAL, k)) {
+            copy[k] = {
+              dia: AGENDA_PROMOCAO_SEMANAL[k].dia,
+              ativo: AGENDA_PROMOCAO_SEMANAL[k].ativo,
+              sabor: AGENDA_PROMOCAO_SEMANAL[k].sabor
+            };
+          }
+        }
+        try {
+          var raw = localStorage.getItem("kv_agenda_promo_override");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            for (var d = 0; d < 7; d++) {
+              if (parsed[d] && typeof parsed[d].ativo === "boolean" && parsed[d].sabor) {
+                copy[d].ativo = parsed[d].ativo;
+                copy[d].sabor = parsed[d].sabor;
+              }
+            }
+          }
+        } catch (err) {}
+        return copy;
+      }
+
+      function saveWeeklyPromoConfig() {
+        try {
+          localStorage.setItem("kv_agenda_promo_override", JSON.stringify(weeklyPromoConfig));
+        } catch (err) {}
+      }
+
+      function getPromoOptionById(flavorId) {
+        for (var i = 0; i < PROMO_FLAVOR_OPTIONS.length; i++) {
+          if (PROMO_FLAVOR_OPTIONS[i].id === flavorId) return PROMO_FLAVOR_OPTIONS[i];
+        }
+        return PROMO_FLAVOR_OPTIONS[0];
+      }
+
+      function getTodayPromoStatus() {
+        var todayIdx = new Date().getDay();
+        var cfg = weeklyPromoConfig[todayIdx] || { dia: "", ativo: false, sabor: "mucarela" };
+        var opt = getPromoOptionById(cfg.sabor);
+        return {
+          dayIdx: todayIdx,
+          dayName: cfg.dia,
+          enabled: !!cfg.ativo,
+          flavorOption: opt,
+          price: DAILY_PROMO_PRICE
+        };
+      }
+
+      function addTodayPromoToCart() {
+        var status = getTodayPromoStatus();
+        if (!status.enabled) return;
+
+        pizzaCart.push({
+          id: Date.now() + Math.random(),
+          sizeLabel: "Grande (35 cm) • Promoção do Dia",
+          flavorNames: status.flavorOption.label,
+          addons: [],
+          basePrice: DAILY_PROMO_PRICE,
+          addonsPrice: 0,
+          totalPrice: DAILY_PROMO_PRICE,
+          isPromo: true,
+          promoDayName: status.dayName
+        });
+
+        renderCart();
+      }
+
+      function renderPromoSpotlight() {
+        var wrap = document.getElementById("promoWrap");
+        var box = document.getElementById("promoSpotlight");
+        var status = getTodayPromoStatus();
+
+        if (!status.enabled) {
+          wrap.classList.remove("visible");
+          box.innerHTML = "";
+          return;
+        }
+
+        wrap.classList.add("visible");
+        box.innerHTML = "";
+
+        var left = document.createElement("div");
+        var badge = document.createElement("div");
+        badge.className = "promo-badge";
+        badge.textContent = "Promoção do Dia • " + status.dayName;
+
+        var title = document.createElement("div");
+        title.className = "promo-title";
+        title.textContent = "Grande 35 cm — " + status.flavorOption.label + " por R$ 35,00";
+
+        var desc = document.createElement("div");
+        desc.className = "promo-desc";
+        desc.textContent = status.flavorOption.detail + ".";
+
+        left.appendChild(badge);
+        left.appendChild(title);
+        left.appendChild(desc);
+
+        var right = document.createElement("div");
+        right.className = "promo-right";
+
+        var priceEl = document.createElement("div");
+        priceEl.className = "promo-price";
+        priceEl.textContent = formatBRL(DAILY_PROMO_PRICE);
+
+        var addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn-primary";
+        addBtn.textContent = "Adicionar Promoção";
+        addBtn.addEventListener("click", addTodayPromoToCart);
+
+        right.appendChild(priceEl);
+        right.appendChild(addBtn);
+
+        box.appendChild(left);
+        box.appendChild(right);
+      }
+
+      function renderAdminDaysConfig() {
+        var grid = document.getElementById("daysConfigGrid");
+        grid.innerHTML = "";
+        var todayIdx = new Date().getDay();
+
+        for (var d = 0; d < 7; d++) {
+          (function (dayIdx) {
+            var cfg = weeklyPromoConfig[dayIdx];
+            var isToday = dayIdx === todayIdx;
+
+            var card = document.createElement("div");
+            card.className = "day-card" + (isToday ? " today" : "");
+
+            var top = document.createElement("div");
+            top.className = "day-top";
+
+            var nameEl = document.createElement("span");
+            nameEl.className = "day-name";
+            nameEl.textContent = cfg.dia;
+            top.appendChild(nameEl);
+
+            if (isToday) {
+              var tTag = document.createElement("span");
+              tTag.className = "today-tag";
+              tTag.textContent = "Hoje";
+              top.appendChild(tTag);
+            }
+
+            var toggleLabel = document.createElement("label");
+            toggleLabel.className = "day-toggle-row";
+
+            var chk = document.createElement("input");
+            chk.type = "checkbox";
+            chk.checked = !!cfg.ativo;
+
+            var chkText = document.createElement("span");
+            chkText.textContent = cfg.ativo ? "Ativa (R$ 35,00)" : "Oculta (fechado/sem promo)";
+
+            var sel = document.createElement("select");
+            for (var p = 0; p < PROMO_FLAVOR_OPTIONS.length; p++) {
+              var opt = document.createElement("option");
+              opt.value = PROMO_FLAVOR_OPTIONS[p].id;
+              opt.textContent = PROMO_FLAVOR_OPTIONS[p].label;
+              if (PROMO_FLAVOR_OPTIONS[p].id === cfg.sabor) opt.selected = true;
+              sel.appendChild(opt);
+            }
+            sel.disabled = !cfg.ativo;
+
+            chk.addEventListener("change", function () {
+              weeklyPromoConfig[dayIdx].ativo = chk.checked;
+              chkText.textContent = chk.checked ? "Ativa (R$ 35,00)" : "Oculta (fechado/sem promo)";
+              sel.disabled = !chk.checked;
+              saveWeeklyPromoConfig();
+              renderPromoSpotlight();
+            });
+
+            sel.addEventListener("change", function () {
+              weeklyPromoConfig[dayIdx].sabor = sel.value;
+              saveWeeklyPromoConfig();
+              renderPromoSpotlight();
+            });
+
+            toggleLabel.appendChild(chk);
+            toggleLabel.appendChild(chkText);
+
+            card.appendChild(top);
+            card.appendChild(toggleLabel);
+            card.appendChild(sel);
+            grid.appendChild(card);
+          })(d);
+        }
+      }
 
       function normalizeText(str) {
         var out = (str || "").toLowerCase();
@@ -1241,7 +1563,7 @@
             (function (item) {
               var addonsText = item.addons.length !== 0
                 ? "Adicionais: " + item.addons.map(function (a) { return a.qty + "x " + a.name + " (" + formatBRL(a.subtotal) + ")"; }).join(", ")
-                : "Sem adicionais";
+                : item.isPromo ? "Promoção do dia (" + item.promoDayName + ")" : "Sem adicionais";
 
               var div = document.createElement("div");
               div.className = "cart-item";
@@ -1440,10 +1762,11 @@
         var total = totals.subtotal + fee;
 
         var pizzaLines = pizzaCart.map(function (item, idx) {
+          var promoTag = item.isPromo ? " [PROMOÇÃO DO DIA]" : "";
           var addonsStr = item.addons.length !== 0
             ? "\n   Adicionais (" + formatBRL(item.addonsPrice) + "): " + item.addons.map(function (a) { return a.qty + "x " + a.name; }).join(", ")
             : "";
-          return (idx + 1) + ". *" + item.sizeLabel + "* — " + item.flavorNames + " | Pizza: " + formatBRL(item.basePrice) + addonsStr;
+          return (idx + 1) + ". *" + item.sizeLabel + "* — " + item.flavorNames + promoTag + " | Pizza: " + formatBRL(item.basePrice) + addonsStr;
         });
 
         var drinkLines = drinkCart.map(function (d) {
@@ -1500,6 +1823,24 @@
         if (!opened) window.location.assign(url);
       }
 
+      document.getElementById("brandTitle").addEventListener("click", function () {
+        titleTapCount += 1;
+        clearTimeout(titleTapTimer);
+        titleTapTimer = setTimeout(function () { titleTapCount = 0; }, 1500);
+        if (titleTapCount >= 5) {
+          titleTapCount = 0;
+          var entered = window.prompt("Senha interna:");
+          if (entered === ADMIN_PIN) {
+            renderAdminDaysConfig();
+            document.getElementById("adminPanel").classList.add("open");
+          }
+        }
+      });
+
+      document.getElementById("closeAdminBtn").addEventListener("click", function () {
+        document.getElementById("adminPanel").classList.remove("open");
+      });
+
       document.getElementById("themeToggle").addEventListener("click", function () {
         var current = document.documentElement.getAttribute("data-theme") || "dark";
         applyTheme(current === "dark" ? "light" : "dark");
@@ -1547,6 +1888,7 @@
       document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
 
       initTheme();
+      renderPromoSpotlight();
       updatePaymentFields();
       populateNeighborhoodDatalist();
       renderFlavors();
