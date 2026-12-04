@@ -202,6 +202,18 @@
     .pix-copy-btn { padding: 6px 12px; font-size: 0.82rem; background: var(--gold); color: #111318; border-color: var(--gold); }
     .pix-hint { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
 
+    .pix-receipt-notice {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .pix-receipt-notice strong { color: var(--gold); }
+
     .delivery-status { margin-top: 8px; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); display: none; }
     .delivery-status.free { display: block; color: #4caf50; border-color: rgba(76, 175, 80, 0.35); }
     html[data-theme="light"] .delivery-status.free { color: var(--success); }
@@ -346,6 +358,9 @@
           <div class="totals-row subtotal-line"><span>Subtotal</span><span id="subtotalText">R$ 0,00</span></div>
           <div class="totals-row"><span>Taxa de entrega</span><span id="deliveryText">R$ 0,00</span></div>
           <div class="totals-row grand"><span>Total</span><span id="grandTotalText">R$ 0,00</span></div>
+          <div id="pixReceiptNotice" class="pix-receipt-notice">
+            <strong>Pagamento via PIX:</strong> após transferir para a chave <strong>67992149584</strong>, por favor <strong>envie o comprovante aqui no WhatsApp</strong> para confirmarmos o preparo do seu pedido!
+          </div>
         </div>
 
         <button type="button" class="btn-whatsapp" id="sendWhatsappBtn">Enviar Pedido no WhatsApp</button>
@@ -504,7 +519,9 @@
 
       function updatePaymentFields() {
         var method = document.getElementById("paymentSelect").value;
-        document.getElementById("pixInfoBox").style.display = method === "PIX" ? "block" : "none";
+        var isPix = method === "PIX";
+        document.getElementById("pixInfoBox").style.display = isPix ? "block" : "none";
+        document.getElementById("pixReceiptNotice").style.display = isPix ? "block" : "none";
         document.getElementById("changeGroup").style.display = method === "Dinheiro" ? "block" : "none";
       }
 
@@ -1050,7 +1067,7 @@
 
         var paymentLine = "Pagamento: " + payment;
         if (payment === "PIX") {
-          paymentLine += " (Chave: " + PIX_KEY + ")";
+          paymentLine += " (Chave: " + PIX_KEY + ") — *Envie o comprovante por aqui para confirmar o pedido.*";
         } else if (payment === "Dinheiro" && changeVal) {
           paymentLine += " (Troco para " + changeVal + ")";
         }
