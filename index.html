@@ -346,4 +346,587 @@
           { name: "Presunto", category: "Tradicional", price: 40, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, cebola, azeitonas e orégano" },
           { name: "Presunto com Catupiry", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, catupiry, azeitonas e orégano" },
           { name: "Calabresa com Catupiry", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, calabresa, catupiry, azeitonas e orégano" },
-          { name: "Frango com Catupiry", category: "
+          { name: "Frango com Catupiry", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, frango desfiado, catupiry, azeitonas e orégano" },
+          { name: "Brasileira", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, milho verde, ervilha, cebola, azeitonas e orégano" },
+          { name: "Cremosa", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, creme de leite, catupiry, azeitonas e orégano" },
+          { name: "Lombo ao Creme", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, lombinho, creme de leite, azeitonas e orégano" },
+          { name: "Presunto ao Creme", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, presunto, creme de leite, azeitonas e orégano" },
+          { name: "Frango com Milho e Tomate", category: "Especial", price: 45, ingredients: "massa com borda recheada com catupiry, molho, muçarela, frango desfiado, milho verde, tomate e orégano" }
+        ]
+      };
+
+      const ADDONS_DATA = [
+        { id: "mucarela", name: "Muçarela", price: 7 },
+        { id: "bacon", name: "Bacon", price: 7 },
+        { id: "milho", name: "Milho", price: 5 },
+        { id: "ervilha", name: "Ervilha", price: 5 },
+        { id: "catupiry", name: "Catupiry", price: 5 },
+        { id: "cebola", name: "Cebola", price: 5 },
+        { id: "calabresa", name: "Calabresa", price: 5 },
+        { id: "azeitonas", name: "Azeitonas", price: 5 },
+        { id: "frango", name: "Frango desfiado", price: 5 },
+        { id: "presunto", name: "Presunto", price: 5 }
+      ];
+
+      const DRINKS_DATA = [
+        { id: "coca_2l", name: "Coca-Cola 2 Litros", price: 16 },
+        { id: "guarana_1l", name: "Guaraná Antarctica 1 Litro", price: 10 },
+        { id: "coca_lata", name: "Coca-Cola Lata 310 ml", price: 6 },
+        { id: "fanta_lata", name: "Fanta Lata 310 ml", price: 6 },
+        { id: "guarana_lata", name: "Guaraná Lata 310 ml", price: 6 }
+      ];
+
+      const NEIGHBORHOOD_KM = [
+        { names: ["jardim taruma", "taruma"], km: 0.5 },
+        { names: ["vila jacy"], km: 2.1 },
+        { names: ["jardim batistao"], km: 2.4 },
+        { names: ["jardim carioca"], km: 2.9 },
+        { names: ["coophavila ii", "coophavila 2", "coophavila"], km: 3.0 },
+        { names: ["jardim aero rancho", "aero rancho"], km: 3.6 },
+        { names: ["vila piratininga", "piratininga"], km: 4.5 },
+        { names: ["parque do sol"], km: 4.8 },
+        { names: ["jardim santa emilia", "santa emilia"], km: 5.0 },
+        { names: ["vila nova campo grande", "vila nova"], km: 5.5 },
+        { names: ["jardim dos estados"], km: 6.2 },
+        { names: ["centro"], km: 6.8 },
+        { names: ["tiradentes"], km: 7.5 },
+        { names: ["moreninha", "vila moreninha"], km: 8.4 },
+        { names: ["nova lima"], km: 9.6 }
+      ];
+
+      let currentSize = "brotinho";
+      let selectedFlavors = [];
+      let addonQuantities = {};
+      let drinkQuantities = {};
+      let cart = [];
+
+      function normalizeText(str) {
+        let out = (str || "").toLowerCase();
+        const map = {
+          "á": "a", "à": "a", "â": "a", "ã": "a", "ä": "a",
+          "é": "e", "è": "e", "ê": "e", "ë": "e",
+          "í": "i", "ì": "i", "î": "i", "ï": "i",
+          "ó": "o", "ò": "o", "ô": "o", "õ": "o", "ö": "o",
+          "ú": "u", "ù": "u", "û": "u", "ü": "u",
+          "ç": "c", "ñ": "n"
+        };
+        for (const ch in map) {
+          out = out.split(ch).join(map[ch]);
+        }
+        return out.replace(/\s+/g, " ").trim();
+      }
+
+      function formatBRL(value) {
+        return "R$ " + Number(value || 0).toFixed(2).replace(".", ",");
+      }
+
+      function getNextOrderNumber() {
+        let saved = 0;
+        try {
+          saved = parseInt(localStorage.getItem("kv_order_seq") || "0", 10) || 0;
+        } catch (_) {
+          saved = 0;
+        }
+        return String(saved + 1).padStart(4, "0");
+      }
+
+      function updateOrderBadge() {
+        document.getElementById("orderNumberDisplay").textContent = "Pedido #" + getNextOrderNumber();
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem("kv_theme", theme);
+        } catch (_) {}
+        document.getElementById("themeToggle").textContent = theme === "dark" ? "Tema Claro" : "Tema Escuro";
+      }
+
+      function initTheme() {
+        let saved = "dark";
+        try {
+          saved = localStorage.getItem("kv_theme") || "dark";
+        } catch (_) {
+          saved = "dark";
+        }
+        applyTheme(saved);
+      }
+
+      function renderFlavors() {
+        const grid = document.getElementById("flavorGrid");
+        const list = MENU_DATA[currentSize] || [];
+        grid.innerHTML = "";
+
+        list.forEach((item) => {
+          const isSelected = selectedFlavors.some((f) => f.name === item.name);
+          const card = document.createElement("div");
+          card.className = "flavor-item" + (isSelected ? " selected" : "");
+
+          const topWrap = document.createElement("div");
+          const tag = document.createElement("div");
+          tag.className = "flavor-tag";
+          tag.textContent = item.category;
+
+          const topRow = document.createElement("div");
+          topRow.className = "flavor-top";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "flavor-name";
+          nameEl.textContent = item.name;
+
+          const priceEl = document.createElement("div");
+          priceEl.className = "flavor-price";
+          priceEl.textContent = formatBRL(item.price);
+
+          topRow.appendChild(nameEl);
+          topRow.appendChild(priceEl);
+          topWrap.appendChild(tag);
+          topWrap.appendChild(topRow);
+
+          const descEl = document.createElement("div");
+          descEl.className = "flavor-desc";
+          descEl.textContent = item.ingredients;
+
+          card.appendChild(topWrap);
+          card.appendChild(descEl);
+          card.addEventListener("click", () => toggleFlavor(item));
+          grid.appendChild(card);
+        });
+
+        updateFlavorCounter();
+        updateBuilderTotal();
+      }
+
+      function toggleFlavor(item) {
+        const idx = selectedFlavors.findIndex((f) => f.name === item.name);
+        if (idx >= 0) {
+          selectedFlavors.splice(idx, 1);
+        } else if (currentSize === "brotinho") {
+          selectedFlavors = [item];
+        } else {
+          if (selectedFlavors.length >= 2) selectedFlavors.shift();
+          selectedFlavors.push(item);
+        }
+        renderFlavors();
+      }
+
+      function updateFlavorCounter() {
+        const max = currentSize === "brotinho" ? 1 : 2;
+        const plural = max > 1 ? "s" : "";
+        document.getElementById("flavorCounter").textContent = selectedFlavors.length + " / " + max + " selecionado" + plural;
+      }
+
+      function renderAddons() {
+        const grid = document.getElementById("addonsGrid");
+        grid.innerHTML = "";
+
+        ADDONS_DATA.forEach((addon) => {
+          const qty = addonQuantities[addon.id] || 0;
+          const row = document.createElement("div");
+          row.className = "addon-row";
+
+          const info = document.createElement("div");
+          info.className = "addon-info";
+          const strong = document.createElement("strong");
+          strong.textContent = addon.name;
+          const span = document.createElement("span");
+          span.textContent = "+ " + formatBRL(addon.price);
+          info.appendChild(strong);
+          info.appendChild(span);
+
+          const box = document.createElement("div");
+          box.className = "qty-box";
+
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.textContent = "-";
+          decBtn.addEventListener("click", () => {
+            addonQuantities[addon.id] = Math.max(0, (addonQuantities[addon.id] || 0) - 1);
+            renderAddons();
+            updateBuilderTotal();
+          });
+
+          const qtySpan = document.createElement("span");
+          qtySpan.textContent = String(qty);
+
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.textContent = "+";
+          incBtn.addEventListener("click", () => {
+            addonQuantities[addon.id] = (addonQuantities[addon.id] || 0) + 1;
+            renderAddons();
+            updateBuilderTotal();
+          });
+
+          box.appendChild(decBtn);
+          box.appendChild(qtySpan);
+          box.appendChild(incBtn);
+
+          row.appendChild(info);
+          row.appendChild(box);
+          grid.appendChild(row);
+        });
+      }
+
+      function renderDrinks() {
+        const grid = document.getElementById("drinksGrid");
+        grid.innerHTML = "";
+
+        DRINKS_DATA.forEach((drink) => {
+          const qty = drinkQuantities[drink.id] || 0;
+          const row = document.createElement("div");
+          row.className = "drink-row";
+
+          const info = document.createElement("div");
+          info.className = "drink-info";
+          const strong = document.createElement("strong");
+          strong.textContent = drink.name;
+          const span = document.createElement("span");
+          span.textContent = formatBRL(drink.price);
+          info.appendChild(strong);
+          info.appendChild(span);
+
+          const box = document.createElement("div");
+          box.className = "qty-box";
+
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.textContent = "-";
+          decBtn.addEventListener("click", () => {
+            drinkQuantities[drink.id] = Math.max(0, (drinkQuantities[drink.id] || 0) - 1);
+            renderDrinks();
+            updateTotals();
+          });
+
+          const qtySpan = document.createElement("span");
+          qtySpan.textContent = String(qty);
+
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.textContent = "+";
+          incBtn.addEventListener("click", () => {
+            drinkQuantities[drink.id] = (drinkQuantities[drink.id] || 0) + 1;
+            renderDrinks();
+            updateTotals();
+          });
+
+          box.appendChild(decBtn);
+          box.appendChild(qtySpan);
+          box.appendChild(incBtn);
+
+          row.appendChild(info);
+          row.appendChild(box);
+          grid.appendChild(row);
+        });
+      }
+
+      function calculatePizzaPrice() {
+        if (selectedFlavors.length === 0) return 0;
+        const basePrice = Math.max.apply(null, selectedFlavors.map((f) => f.price));
+        const addonsPrice = ADDONS_DATA.reduce((sum, addon) => sum + (addonQuantities[addon.id] || 0) * addon.price, 0);
+        return basePrice + addonsPrice;
+      }
+
+      function getSelectedDrinks() {
+        return DRINKS_DATA
+          .filter((d) => (drinkQuantities[d.id] || 0) > 0)
+          .map((d) => ({
+            id: d.id,
+            name: d.name,
+            qty: drinkQuantities[d.id],
+            unitPrice: d.price,
+            totalPrice: drinkQuantities[d.id] * d.price
+          }));
+      }
+
+      function updateBuilderTotal() {
+        document.getElementById("builderTotal").textContent = formatBRL(calculatePizzaPrice());
+      }
+
+      function addCurrentPizzaToCart() {
+        if (selectedFlavors.length === 0) return;
+
+        const sizeLabel = currentSize === "brotinho" ? "Brotinho (25 cm)" : "Grande (35 cm)";
+        const flavorNames = selectedFlavors.map((f) => f.name).join(" / ");
+        const chosenAddons = ADDONS_DATA
+          .filter((a) => (addonQuantities[a.id] || 0) > 0)
+          .map((a) => ({ name: a.name, qty: addonQuantities[a.id], price: a.price }));
+
+        cart.push({
+          id: Date.now() + Math.random(),
+          sizeLabel,
+          flavorNames,
+          addons: chosenAddons,
+          price: calculatePizzaPrice()
+        });
+
+        selectedFlavors = [];
+        addonQuantities = {};
+        document.getElementById("addonsPanel").classList.remove("open");
+        renderFlavors();
+        renderAddons();
+        renderCart();
+      }
+
+      function getDeliveryFeeByNeighborhood(rawNeighborhood) {
+        const clean = normalizeText(rawNeighborhood);
+        if (!clean) return { valid: false, fee: 0, km: null, message: "", type: "" };
+
+        let matchedKm = null;
+        for (let i = 0; i < NEIGHBORHOOD_KM.length; i++) {
+          const entry = NEIGHBORHOOD_KM[i];
+          for (let j = 0; j < entry.names.length; j++) {
+            const alias = entry.names[j];
+            if (clean === alias || clean.indexOf(alias) !== -1) {
+              matchedKm = entry.km;
+              break;
+            }
+          }
+          if (matchedKm !== null) break;
+        }
+
+        if (matchedKm === null) return { valid: false, fee: 0, km: null, message: "", type: "" };
+        if (matchedKm > 10) return { valid: true, fee: 0, km: matchedKm, message: "Entrega disponível até 10 km a partir do Jardim Tarumã.", type: "paid" };
+        if (matchedKm <= 3) return { valid: true, fee: 0, km: matchedKm, message: "Você ganhou entrega grátis para " + rawNeighborhood.trim() + "!", type: "free" };
+
+        let fee = 5;
+        if (matchedKm > 4) {
+          fee = 5 + Math.ceil(matchedKm - 4);
+        }
+        return { valid: true, fee, km: matchedKm, message: "Taxa de entrega para " + rawNeighborhood.trim() + ": " + formatBRL(fee), type: "paid" };
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cartContainer");
+        const drinks = getSelectedDrinks();
+
+        if (cart.length === 0 && drinks.length === 0) {
+          container.innerHTML = '<div class="empty-msg">Nenhum item adicionado ainda.</div>';
+        } else {
+          container.innerHTML = "";
+
+          cart.forEach((item) => {
+            const addonsText = item.addons.length
+              ? "Adicionais: " + item.addons.map((a) => a.qty + "x " + a.name).join(", ")
+              : "Sem adicionais";
+
+            const div = document.createElement("div");
+            div.className = "cart-item";
+
+            const left = document.createElement("div");
+            const t1 = document.createElement("div");
+            t1.className = "cart-item-title";
+            t1.textContent = item.sizeLabel + " — " + item.flavorNames;
+
+            const t2 = document.createElement("div");
+            t2.className = "cart-item-sub";
+            t2.textContent = addonsText;
+
+            const t3 = document.createElement("div");
+            t3.className = "cart-item-title";
+            t3.style.color = "var(--gold)";
+            t3.style.marginTop = "4px";
+            t3.textContent = formatBRL(item.price);
+
+            left.appendChild(t1);
+            left.appendChild(t2);
+            left.appendChild(t3);
+
+            const remBtn = document.createElement("button");
+            remBtn.type = "button";
+            remBtn.className = "remove-btn";
+            remBtn.textContent = "Remover";
+            remBtn.addEventListener("click", () => {
+              cart = cart.filter((c) => c.id !== item.id);
+              renderCart();
+            });
+
+            div.appendChild(left);
+            div.appendChild(remBtn);
+            container.appendChild(div);
+          });
+
+          drinks.forEach((d) => {
+            const div = document.createElement("div");
+            div.className = "cart-item";
+
+            const left = document.createElement("div");
+            const t1 = document.createElement("div");
+            t1.className = "cart-item-title";
+            t1.textContent = d.qty + "x " + d.name;
+
+            const t2 = document.createElement("div");
+            t2.className = "cart-item-sub";
+            t2.textContent = formatBRL(d.unitPrice) + " cada";
+
+            const t3 = document.createElement("div");
+            t3.className = "cart-item-title";
+            t3.style.color = "var(--gold)";
+            t3.style.marginTop = "4px";
+            t3.textContent = formatBRL(d.totalPrice);
+
+            left.appendChild(t1);
+            left.appendChild(t2);
+            left.appendChild(t3);
+
+            const remBtn = document.createElement("button");
+            remBtn.type = "button";
+            remBtn.className = "remove-btn";
+            remBtn.textContent = "Zerar";
+            remBtn.addEventListener("click", () => {
+              drinkQuantities[d.id] = 0;
+              renderDrinks();
+              renderCart();
+            });
+
+            div.appendChild(left);
+            div.appendChild(remBtn);
+            container.appendChild(div);
+          });
+        }
+        updateTotals();
+      }
+
+      function getSubtotal() {
+        const pizzasTotal = cart.reduce((sum, item) => sum + item.price, 0);
+        const drinksTotal = getSelectedDrinks().reduce((sum, d) => sum + d.totalPrice, 0);
+        return pizzasTotal + drinksTotal;
+      }
+
+      function updateTotals() {
+        const subtotal = getSubtotal();
+        const neighborhoodVal = document.getElementById("neighborhoodInput").value;
+        const deliveryInfo = getDeliveryFeeByNeighborhood(neighborhoodVal);
+        const statusEl = document.getElementById("deliveryStatus");
+
+        if (deliveryInfo.valid) {
+          statusEl.textContent = deliveryInfo.message;
+          statusEl.className = "delivery-status " + deliveryInfo.type;
+        } else {
+          statusEl.textContent = "";
+          statusEl.className = "delivery-status";
+        }
+
+        const fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
+        document.getElementById("subtotalText").textContent = formatBRL(subtotal);
+        document.getElementById("deliveryText").textContent = fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee);
+        document.getElementById("grandTotalText").textContent = formatBRL(subtotal + fee);
+      }
+
+      function populateNeighborhoodDatalist() {
+        const uniqueNames = [
+          "Jardim Tarumã", "Vila Jacy", "Jardim Batistão", "Jardim Carioca",
+          "Coophavila II", "Jardim Aero Rancho", "Vila Piratininga", "Parque do Sol",
+          "Jardim Santa Emília", "Vila Nova Campo Grande", "Jardim dos Estados",
+          "Centro", "Tiradentes", "Moreninha", "Nova Lima"
+        ];
+        const dl = document.getElementById("neighborhoodList");
+        dl.innerHTML = "";
+        uniqueNames.forEach((n) => {
+          const opt = document.createElement("option");
+          opt.value = n;
+          dl.appendChild(opt);
+        });
+      }
+
+      function sendOrderToWhatsapp() {
+        const drinks = getSelectedDrinks();
+        if (cart.length === 0 && drinks.length === 0) return;
+
+        const orderNum = getNextOrderNumber();
+        const now = new Date();
+        const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        const name = document.getElementById("customerName").value.trim() || "Cliente";
+        const neighborhood = document.getElementById("neighborhoodInput").value.trim() || "Não informado";
+        const address = document.getElementById("addressInput").value.trim() || "Não informado";
+        const payment = document.getElementById("paymentSelect").value;
+        const changeVal = document.getElementById("changeInput").value.trim();
+        const notes = document.getElementById("notesInput").value.trim();
+
+        const deliveryInfo = getDeliveryFeeByNeighborhood(neighborhood);
+        const kmLabel = deliveryInfo.km !== null ? deliveryInfo.km.toFixed(1) + " km" : "A conferir";
+        const fee = deliveryInfo.valid ? deliveryInfo.fee : 0;
+        const subtotal = getSubtotal();
+        const total = subtotal + fee;
+
+        const pizzaLines = cart.map((item, idx) => {
+          const addonsStr = item.addons.length
+            ? "\n   Adicionais: " + item.addons.map((a) => a.qty + "x " + a.name).join(", ")
+            : "";
+          return (idx + 1) + ". *" + item.sizeLabel + "* — " + item.flavorNames + " (" + formatBRL(item.price) + ")" + addonsStr;
+        });
+
+        const drinkLines = drinks.map((d) => {
+          return "• " + d.qty + "x *" + d.name + "* (" + formatBRL(d.totalPrice) + ")";
+        });
+
+        const itemSections = [];
+        if (pizzaLines.length) itemSections.push(pizzaLines.join("\n"));
+        if (drinkLines.length) itemSections.push("*Bebidas:*\n" + drinkLines.join("\n"));
+
+        const lines = [
+          "*KING VENTURA PIZZARIA DELIVERY*",
+          "Pedido *#" + orderNum + "* | Horário: *" + timeStr + "*",
+          "Rota/Distância: *" + kmLabel + "*",
+          "-----------------------------",
+          "*Cliente:* " + name,
+          "*Bairro:* " + neighborhood,
+          "*Endereço:* " + address,
+          "-----------------------------",
+          itemSections.join("\n\n"),
+          "-----------------------------",
+          "Subtotal: " + formatBRL(subtotal),
+          "Entrega: " + (fee === 0 && deliveryInfo.valid ? "Grátis" : formatBRL(fee)),
+          "*Total: " + formatBRL(total) + "*",
+          "Pagamento: " + payment + (payment === "Dinheiro" && changeVal ? " (Troco para " + changeVal + ")" : "")
+        ];
+
+        if (notes) lines.push("Obs.: " + notes);
+
+        try {
+          localStorage.setItem("kv_order_seq", String(parseInt(orderNum, 10)));
+        } catch (_) {}
+        updateOrderBadge();
+
+        const url = "https://wa.me/55" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+        const opened = window.open(url, "_blank", "noopener,noreferrer");
+        if (!opened) window.location.assign(url);
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSize = btn.getAttribute("data-size");
+          selectedFlavors = [];
+          renderFlavors();
+        });
+      });
+
+      document.getElementById("toggleAddonsBtn").addEventListener("click", () => {
+        document.getElementById("addonsPanel").classList.toggle("open");
+      });
+
+      document.getElementById("addPizzaBtn").addEventListener("click", addCurrentPizzaToCart);
+      document.getElementById("neighborhoodInput").addEventListener("input", updateTotals);
+      document.getElementById("paymentSelect").addEventListener("change", (e) => {
+        document.getElementById("changeGroup").style.display = e.target.value === "Dinheiro" ? "block" : "none";
+      });
+      document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
+
+      initTheme();
+      populateNeighborhoodDatalist();
+      renderFlavors();
+      renderAddons();
+      renderDrinks();
+      renderCart();
+      updateOrderBadge();
+    })();
+  </script>
+</body>
+</html>
